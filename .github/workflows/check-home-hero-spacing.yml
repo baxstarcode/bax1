@@ -39,10 +39,10 @@ jobs:
               if(window!==window.top) return;
               const original=window.addEventListener.bind(window);
               window.addEventListener=function(kind,fn,opts){
-                if(kind==='message'&&String(fn).includes('findIframeForSource(e.source)')){
-                  window.addEventListener=original;
+                if(kind==='message' && String(fn).includes('findIframeForSource(e.source)') && !String(fn).includes('heroTimers')){
+                  if (document.getElementById('local-spacing-rehearsal')) return;
                   const node=document.createElement('script');
-                  node.textContent=code.slice(8,-9);
+                  node.id='local-spacing-rehearsal';node.textContent=code.slice(8,-9);
                   document.head.append(node);
                   console.log('hero-size test listener installed');
                   return;
@@ -69,6 +69,7 @@ jobs:
               for(const s of html.split('<script>').slice(1).map(s=>s.split('</script>')[0])) if(s.includes('setHeight')||s.includes('scrollHeight')) console.log('REPORTER',s.slice(0,2700));
             }
             const scripts=await page.locator('script').allTextContents();
+            if (await page.locator('#local-spacing-rehearsal').count()!==1) throw Error('Expected exactly one test script');
             for (const code of scripts.filter(c=>c.includes('function resizeIframeAndAncestors')&&c.length<16000)) console.log('LISTENER',sha('<script>'+code+'</script>'));
             const measure=async label=>{
               await page.waitForTimeout(1100);
