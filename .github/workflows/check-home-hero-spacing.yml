@@ -1,0 +1,74 @@
+name: Baxstar Home hero spacing check
+on:
+  push:
+    branches: [codex/home-hero-height-20261213]
+permissions: {}
+jobs:
+  home-spacing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check the public Home banner, heading and guide
+        run: |
+          set -eu
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          node <<'JS'
+          const {chromium} = require('playwright-core');
+          const {createHash} = require('node:crypto');
+          const url = 'https://www.baxstarfishing.com/';
+          const sha = b => createHash('sha256').update(b).digest('hex');
+          async function walk(browser, mobile) {
+            const width = mobile ? 390 : 1728;
+            const height = mobile ? 844 : 960;
+            const page = await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?3:1,
+              ...(mobile ? {userAgent:"Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"} : {})});
+            page.setDefaultTimeout(15000);
+            const response = await page.goto(url+'?home-spacing='+Date.now(), {waitUntil:'domcontentloaded',timeout:40000});
+            console.log('STATUS',response.status(),await page.title(),mobile?'mobile':'desktop');
+            const frame = page.locator('#comp-mno6n7q1 iframe');
+            const hero = frame.contentFrame().locator('.hero');
+            await hero.waitFor({state:'visible'});
+            const source=await frame.getAttribute('src');
+            const served=await page.request.get(source);
+            console.log('BANNER',served.status(),sha(await served.body()));
+            const scripts=await page.locator('script').allTextContents();
+            for (const code of scripts.filter(c=>c.includes('function resizeIframeAndAncestors')&&c.length<16000)) console.log('LISTENER',sha('<script>'+code+'</script>'));
+            const measure=async label=>{
+              await page.waitForTimeout(1100);
+              const inside=await hero.evaluate(el=>({
+                art:el.offsetHeight, width:innerWidth, statsBottom:Math.round(el.querySelector('.stat-strip').getBoundingClientRect().bottom),
+                buttons:[...el.querySelectorAll('a')].map(e=>e.innerText.trim())
+              }));
+              const outer=await frame.evaluate(f=>{
+                const rect=n=>n?.getBoundingClientRect();
+                const h1=rect(document.querySelector('h1'));
+                const guide=rect(document.querySelector('#comp-mp27m478'));
+                return {frame:f.offsetHeight, section:f.closest('section').offsetHeight, heading:h1&&Math.round(h1.top-rect(f).top),guide:guide&&Math.round(guide.top-rect(f).top)}
+              });
+              const extra=outer.frame-inside.art;
+              console.log('TEST',label,JSON.stringify({...inside,...outer,extra}));
+              return extra>5||extra < -4||inside.statsBottom>outer.frame||Math.abs(outer.section-outer.frame)>4||outer.heading-inside.art>65;
+            };
+            let bad=await measure(mobile?'phone':'fresh');
+            if(!mobile){
+              for(const w of [2048,768,1728,1366]){
+                await page.setViewportSize({width:w,height});
+                const observed=await measure('resize-'+w);
+                if(w>768) bad=observed||bad;
+              }
+              await page.locator('#comp-mrdwwamm').scrollIntoViewIfNeeded();
+              await page.waitForTimeout(1700);
+              bad=await measure('settled-after-scroll')||bad;
+            }
+            await page.close();
+            return bad;
+          }
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true});
+            try{
+              const results=await Promise.allSettled([walk(browser,false),walk(browser,true)]);
+              for(const r of results) console.log('OUTCOME',r.status,r.status==='rejected'?r.reason.message:r.value?'gap or clipping':'pass');
+              if(results.some(r=>r.status!=='fulfilled'||r.value)) process.exitCode=1;
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
