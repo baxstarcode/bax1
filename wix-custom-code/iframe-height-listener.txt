@@ -55,6 +55,13 @@
     var wrappingSection = section || findWrappingSection(iframe);
     if (wrappingSection) setSize(wrappingSection, h);
   }
+  var heroTimers = new WeakMap();
+  function applyHeight(iframe, h) {
+    var lastH = heightMap.get(iframe) || 0;
+    if (Math.abs(h - lastH) < 4) return;
+    heightMap.set(iframe, h);
+    resizeIframeAndAncestors(iframe, h);
+  }
   window.addEventListener('message', function (e) {
     var data = e.data;
     var h = 0;
@@ -69,10 +76,18 @@
     if (!h || h < 50 || h > 20000) return;
     var iframe = findIframeForSource(e.source);
     if (!iframe) return;
-    var lastH = heightMap.get(iframe) || 0;
-    if (Math.abs(h - lastH) < 4) return;
-    heightMap.set(iframe, h);
-    resizeIframeAndAncestors(iframe, h);
+    if (iframe.closest('#comp-mno6n7q1')) {
+      // Home video only. Wix can briefly lay it out at zero width. Applying
+      // that first height makes scrollHeight echo the empty space forever.
+      // Coalesce all three message formats before changing the frame.
+      clearTimeout(heroTimers.get(iframe));
+      heroTimers.set(iframe, setTimeout(function () {
+        heroTimers.delete(iframe);
+        if (iframe.isConnected && iframe.clientWidth) applyHeight(iframe, h);
+      }, 250));
+      return;
+    }
+    applyHeight(iframe, h);
   }, false);
   var resizeTimer;
   window.addEventListener('resize', function () {

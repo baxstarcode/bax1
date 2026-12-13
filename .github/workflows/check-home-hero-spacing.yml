@@ -44,7 +44,7 @@ jobs:
             const scripts=await page.locator('script').allTextContents();
             const hashes=scripts.filter(c=>c.includes('function resizeIframeAndAncestors')&&c.length<16000).map(code=>sha('<script>'+code+'</script>'));
             console.log('LISTENER',hashes);
-            if (!hashes.includes('0cc4edc1fa35377921bc650ff9440e28808040637cecfb3dcebefcaf04119fff')) throw Error('Unexpected Wix version');
+            if (!hashes.includes('b34458b7a04a765624818d09a1decb4d5e28215b56679cd627babca00366811e')) throw Error('Unexpected Wix version');
             const measure=async label=>{
               await page.waitForTimeout(1100);
               const inside=await hero.evaluate(el=>({
