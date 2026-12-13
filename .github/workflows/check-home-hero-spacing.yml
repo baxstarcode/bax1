@@ -32,24 +32,6 @@ jobs:
               });
             });
             page.on('console',m=>{if(m.text().startsWith('hero-size')) console.log('MEASURE',mobile,m.text())});
-            // Compare the exact proposed parent script with the current script in
-            // this disposable test document only. No Wix content is written.
-            const candidate = "<script>\n(function () {\n  'use strict';\n  var heightMap = new WeakMap();\n  function findIframeForSource(sourceWindow) {\n    var frames = document.querySelectorAll('iframe');\n    for (var i = 0; i < frames.length; i++) {\n      try { if (frames[i].contentWindow === sourceWindow) return frames[i]; } catch (e) {}\n    }\n    return null;\n  }\n  function setSize(el, h) {\n    if (!el || !h) return;\n    el.style.height = h + 'px';\n    el.style.minHeight = h + 'px';\n    el.style.maxHeight = 'none';\n  }\n  function findWrappingSection(iframe) {\n    var node = iframe.parentElement;\n    var hops = 0;\n    while (node && hops < 10) {\n      var tag = (node.tagName || '').toLowerCase();\n      var id  = (node.id || '').toUpperCase();\n      var mesh = (node.getAttribute && node.getAttribute('data-mesh-id') || '').toUpperCase();\n      var role = (node.getAttribute && node.getAttribute('role') || '').toLowerCase();\n      if (tag === 'body' || tag === 'html') return null;\n      if (tag === 'header' || tag === 'nav' || tag === 'main') return null;\n      if (role === 'navigation' || role === 'banner') return null;\n      if (id.indexOf('HEADER') !== -1 || id.indexOf('MENU') !== -1 || id.indexOf('NAV') !== -1) return null;\n      if (mesh.indexOf('HEADER') !== -1 || mesh.indexOf('MENU') !== -1 || mesh.indexOf('NAV') !== -1) return null;\n      if (tag === 'section') return node;\n      if (mesh && (mesh.indexOf('SECTION') !== -1 || mesh.indexOf('INLINECONTENT') !== -1)) return node;\n      node = node.parentElement;\n      hops++;\n    }\n    return null;\n  }\n  function resizeIframeAndAncestors(iframe, h) {\n    if (!iframe || !h) return;\n    setSize(iframe, h);\n    var node = iframe.parentElement;\n    var hops = 0;\n    var section = null;\n    while (node && hops < 6) {\n      var tag = (node.tagName || '').toLowerCase();\n      if (tag === 'body' || tag === 'html' || tag === 'main' || tag === 'header' || tag === 'nav') break;\n      var role = (node.getAttribute && node.getAttribute('role') || '').toLowerCase();\n      if (role === 'navigation' || role === 'banner') break;\n      if (tag === 'section') { section = node; }\n      if (tag !== 'section') { setSize(node, h); }\n      if (section) break;\n      node = node.parentElement;\n      hops++;\n    }\n    var wrappingSection = section || findWrappingSection(iframe);\n    if (wrappingSection) setSize(wrappingSection, h);\n  }\n  var heroTimers = new WeakMap();\n  function applyHeight(iframe, h) {\n    var lastH = heightMap.get(iframe) || 0;\n    if (Math.abs(h - lastH) < 4) return;\n    heightMap.set(iframe, h);\n    resizeIframeAndAncestors(iframe, h);\n  }\n  window.addEventListener('message', function (e) {\n    var data = e.data;\n    var h = 0;\n    if (typeof data === 'string') {\n      var m = data.match(/^height:(\\d+)/);\n      if (m) h = parseInt(m[1], 10);\n    } else if (data && typeof data === 'object') {\n      if (data.type === 'setHeight' || data.type === 'embed-size' || data.type === 'embedSize') {\n        h = parseInt(data.height, 10);\n      }\n    }\n    if (!h || h < 50 || h > 20000) return;\n    var iframe = findIframeForSource(e.source);\n    if (!iframe) return;\n    if (iframe.closest('#comp-mno6n7q1')) {\n      // Home video only. Wix can briefly lay it out at zero width. Applying\n      // that first height makes scrollHeight echo the empty space forever.\n      // Coalesce all three message formats before changing the frame.\n      clearTimeout(heroTimers.get(iframe));\n      heroTimers.set(iframe, setTimeout(function () {\n        heroTimers.delete(iframe);\n        if (iframe.isConnected && iframe.clientWidth) applyHeight(iframe, h);\n      }, 250));\n      return;\n    }\n    applyHeight(iframe, h);\n  }, false);\n  var resizeTimer;\n  window.addEventListener('resize', function () {\n    clearTimeout(resizeTimer);\n    resizeTimer = setTimeout(function () {\n      var frames = document.querySelectorAll('iframe');\n      frames.forEach(function (f) {\n        var h = heightMap.get(f);\n        if (h) resizeIframeAndAncestors(f, h);\n      });\n    }, 150);\n  });\n})();\n</script>";
-            await page.addInitScript((code)=>{
-              if(window!==window.top) return;
-              const original=window.addEventListener.bind(window);
-              window.addEventListener=function(kind,fn,opts){
-                if(kind==='message' && String(fn).includes('findIframeForSource(e.source)') && !String(fn).includes('heroTimers')){
-                  if (document.getElementById('local-spacing-rehearsal')) return;
-                  const node=document.createElement('script');
-                  node.id='local-spacing-rehearsal';node.textContent=code.slice(8,-9);
-                  document.head.append(node);
-                  console.log('hero-size test listener installed');
-                  return;
-                }
-                return original(kind,fn,opts);
-              };
-            },candidate);
             const response = await page.goto(url+'?home-spacing='+Date.now(), {waitUntil:'domcontentloaded',timeout:40000});
             console.log('STATUS',response.status(),await page.title(),mobile?'mobile':'desktop');
             const frame = page.locator('#comp-mno6n7q1 iframe');
@@ -59,18 +41,10 @@ jobs:
             const served=await page.request.get(source);
             const html=await served.text();
             console.log('BANNER',source,served.status(),sha(html),html.length);
-            if(mobile){
-              const repo=await (await page.request.get('https://raw.githubusercontent.com/baxstarcode/bax1/b4e87b84a0fdad82f90463785f0e2d0dd38c0f6a/baxstar_hero_video_banner.html')).text();
-              const old=repo.split('\n'), current=html.split('\n');
-              console.log('CODE-COMPARE',sha(repo),old.length,current.length,current.flatMap((line,i)=>line===old[i]?[]:[i+1]).slice(0,16));
-              console.log('REPORTER MATCH',html.split('<!-- IFRAME HEIGHT REPORTER')[1]?.split('</script>')[0]===repo.split('<!-- IFRAME HEIGHT REPORTER')[1]?.split('</script>')[0]);
-              const styles='';
-              console.log('CSS',styles.split('\n').filter(s=>/height:|@media|__inner|stat-strip/.test(s)).join('\n'));
-              for(const s of html.split('<script>').slice(1).map(s=>s.split('</script>')[0])) if(s.includes('setHeight')||s.includes('scrollHeight')) console.log('REPORTER',s.slice(0,2700));
-            }
             const scripts=await page.locator('script').allTextContents();
-            if (await page.locator('#local-spacing-rehearsal').count()!==1) throw Error('Expected exactly one test script');
-            for (const code of scripts.filter(c=>c.includes('function resizeIframeAndAncestors')&&c.length<16000)) console.log('LISTENER',sha('<script>'+code+'</script>'));
+            const hashes=scripts.filter(c=>c.includes('function resizeIframeAndAncestors')&&c.length<16000).map(code=>sha('<script>'+code+'</script>'));
+            console.log('LISTENER',hashes);
+            if (!hashes.includes('0cc4edc1fa35377921bc650ff9440e28808040637cecfb3dcebefcaf04119fff')) throw Error('Unexpected Wix version');
             const measure=async label=>{
               await page.waitForTimeout(1100);
               const inside=await hero.evaluate(el=>({
@@ -97,14 +71,18 @@ jobs:
                 const observed=await measure('resize-'+w);
                 if(w>768) bad=observed||bad;
               }
-              const artificial=await page.addStyleTag({content:'#comp-mno6n7q1 iframe{width:0px!important; min-width:0!important}'}); 
+              // Recreate the short width collapse locally in this test tab only.
+              const temp=await page.addStyleTag({content:'#comp-mno6n7q1 iframe{width:0px!important; min-width:0!important}'});
               await page.waitForTimeout(95);
-              await artificial.evaluate(el=>el.remove());
+              await temp.evaluate(el=>el.remove());
               bad=await measure('after-transient-zero-width')||bad;
               await page.locator('#comp-mrdwwamm').scrollIntoViewIfNeeded();
               await page.waitForTimeout(1700);
               bad=await measure('settled-after-scroll')||bad;
             }
+            const booking=frame.contentFrame().getByRole('link',{name:/See dates/i});
+            console.log('CTA',mobile,await booking.isVisible(),await booking.getAttribute('href'));
+            bad=bad||!(await booking.isVisible());
             await page.close();
             return bad;
           }
