@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="indexifembedded">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@300;400&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+/* Baxstar SCROLLLESS iframe standard: this embed never scrolls on its own, so
+   a touch inside the frame always moves the Wix page. With a scrollable root,
+   1px of copy past the frame caught a whole swipe ("sticky" hero on phones). */
+html,body{width:100%;height:auto;overflow:hidden;background:#08080a}
+:root{
+  --red:#c1272d;
+  --red-glow:rgba(193,39,45,0.55);
+  --bg:#08080a;
+  --white:#fff;
+  --white-60:rgba(255,255,255,0.6);
+  --white-14:rgba(255,255,255,0.14);
+  --bone:#c8c5bd;
+  --pearl:#e8e6e0;
+}
+.hero{position:relative;width:100%;min-height:100svh;overflow:hidden;display:flex;background:var(--bg);font-family:'Barlow',sans-serif}
+.hero__video{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 0.6s cubic-bezier(0.4,0,0.2,1);pointer-events:none;transform:translateZ(0);backface-visibility:hidden;background:var(--bg)}
+/* Anchored to the top: on wide screens only the bottom of the frame is
+   cropped, so heads in the group shot are never cut (Brady 2026-11-06). */
+.hero__video video{width:100%;height:100%;object-fit:cover;object-position:center 0%;transform:translateZ(0);display:block}
+.hero__video.is-ready{opacity:1}
+.hero__veil{position:absolute;inset:0;z-index:3;background:linear-gradient(105deg,rgba(8,8,10,0.95) 0%,rgba(8,8,10,0.86) 38%,rgba(8,8,10,0.45) 62%,rgba(8,8,10,0.12) 100%)}
+/* Cool dark tint over the whole video so the white headline and body
+   copy hold contrast on bright snow and sky frames (Brady 2026-11-06:
+   "make the hero text more visible by darkening, or tinting"). */
+.hero__tint{position:absolute;inset:0;z-index:2;background:rgba(6,12,22,0.32);pointer-events:none}
+.hero__headline{text-shadow:0 2px 18px rgba(0,0,0,0.45)}
+.hero__vignette{position:absolute;bottom:0;left:0;right:0;height:220px;z-index:4;background:linear-gradient(to bottom,transparent,rgba(8,8,10,0.9));pointer-events:none}
+.bracket{position:absolute;width:48px;height:48px;z-index:8;pointer-events:none;opacity:0;animation:bIn 0.5s cubic-bezier(0.4,0,0.2,1) forwards}
+.bracket--tl{top:24px;left:24px;border-top:1.5px solid var(--red);border-left:1.5px solid var(--red);animation-delay:0.3s}
+.bracket--tr{top:24px;right:24px;border-top:1.5px solid var(--red);border-right:1.5px solid var(--red);animation-delay:0.42s}
+.bracket--bl{bottom:24px;left:24px;border-bottom:1.5px solid var(--red);border-left:1.5px solid var(--red);animation-delay:0.54s}
+.bracket--br{bottom:24px;right:24px;border-bottom:1.5px solid var(--red);border-right:1.5px solid var(--red);animation-delay:0.66s}
+@keyframes bIn{to{opacity:1}}
+.hero__inner{position:relative;z-index:10;width:100%;max-width:820px;padding:clamp(44px,7vh,72px) clamp(32px,5vw,72px) clamp(36px,6vh,60px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.42em;text-transform:uppercase;color:var(--red);margin-bottom:14px;opacity:0;animation:fU 0.6s ease forwards;animation-delay:0.18s}
+.hero__eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--red)}
+.hero__headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,6.2vw,88px);line-height:0.9;letter-spacing:0.01em;color:var(--white);opacity:0;animation:fU 0.7s cubic-bezier(0.2,0,0,1) forwards;animation-delay:0.3s}
+.hero__headline .accent{color:var(--red);display:block}
+.hero__headline .line{display:block}
+@media(min-width:769px){.hero__headline .line,.hero__headline .accent{white-space:nowrap}}
+/* Desktop hero is a fixed 780px (was 720 = the Wix box height via 100svh;
+   Brady 2026-11-06: "make the hero section 60 px taller"). A fixed px
+   value, not 100svh + 60px, so the auto-resizing embed cannot grow in a loop. */
+@media(min-width:769px){.hero{min-height:780px}}
+.hero__headline .ghost{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,0.22);display:block}
+.hero__divider{display:flex;align-items:center;gap:14px;margin:16px 0 18px;opacity:0;animation:fU 0.5s ease forwards;animation-delay:0.45s}
+.hero__divider-line{height:1px;width:60px;background:linear-gradient(90deg,var(--red),transparent)}
+.hero__divider-dot{width:5px;height:5px;background:var(--red);transform:rotate(45deg);box-shadow:0 0 8px 2px var(--red-glow)}
+/*
+  Hero body keeps --white-60 (rgba(255,255,255,0.6)) intentionally:
+  this section sits over a video/dark gradient where the body-text
+  bone token would visually muddy the contrast. Bone/pearl tokens are
+  still declared in :root so the rest of the page can pull them.
+*/
+.hero__body{font-weight:300;font-size:clamp(14px,1.5vw,17px);line-height:1.6;color:rgba(255,255,255,0.82);text-shadow:0 1px 8px rgba(0,0,0,0.6);max-width:480px;margin-bottom:26px;letter-spacing:0.025em;opacity:0;animation:fU 0.6s ease forwards;animation-delay:0.55s}
+.hero__body strong{color:var(--white);font-weight:500;}
+.hero__cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px;opacity:0;animation:fU 0.6s ease forwards;animation-delay:0.7s}
+.btn{font-family:'Barlow Condensed',sans-serif;font-size:12.65px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;padding:16px 38px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:none;position:relative;overflow:hidden;transition:background 0.25s ease,box-shadow 0.25s ease,border-color 0.25s ease;white-space:nowrap}
+.btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.5;transition:transform 0.25s ease}
+.btn:hover svg{transform:translateX(4px)}
+.btn--primary{background:var(--red);color:var(--white);clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)}
+.btn--primary:hover{box-shadow:0 0 32px var(--red-glow),0 8px 24px rgba(0,0,0,0.4)}
+.btn--ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.28);clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)}
+.btn--ghost:hover{border-color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07)}
+.stat-strip{display:flex;align-items:center;opacity:0;animation:fU 0.6s ease forwards;animation-delay:0.85s}
+.stat{display:flex;flex-direction:column;padding:0 26px;position:relative}
+.stat:first-child{padding-left:0}
+.stat+.stat::before{content:'';position:absolute;left:0;top:10%;bottom:10%;width:1px;background:var(--white-14)}
+.stat__num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1;color:var(--white)}
+.stat__num em{color:var(--red);font-style:normal}
+.stat__lbl{font-size:9px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:5px}
+@keyframes fU{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+}
+@media(max-width:768px){
+  /* Phones: the hero is at least as tall as the 9:16 clip is at this
+     width (177.78vw), so the vertical video shows whole -- nothing
+     cropped off the top, where the walleye's head sits. Copy sits at the
+     bottom over a dark fade; the top stays nearly clear so the fish and
+     the angler read. */
+  .hero{min-height:177.78vw;padding-bottom:20px}
+  .hero__video video{object-position:50% 0%}
+  .hero__veil{background:linear-gradient(180deg,rgba(8,8,10,0.30) 0%,rgba(8,8,10,0.40) 22%,rgba(8,8,10,0.62) 42%,rgba(8,8,10,0.88) 60%,rgba(8,8,10,0.97) 100%)}
+  .hero__tint{background:rgba(6,12,22,0.18)}
+  .hero__headline{text-shadow:0 2px 16px rgba(0,0,0,0.75)}
+  /* Compact vertical rhythm so both CTAs land above the first-load fold
+     on phones (incl. iPhone SE): the old 18svh top pad alone pushed the
+     buttons off-screen. Top pad is fixed px, never svh: padding tied to the
+     frame height made the copy grow each time Wix grew the frame to fit it,
+     so the frame stayed 1px short and the hero caught the scroll. */
+  .hero__inner{max-width:100%;padding:26px 22px 28px;justify-content:flex-end;align-items:center;text-align:center;min-height:auto}
+  .hero__eyebrow{display:none}
+  .hero__headline{font-size:clamp(48px,10vw,58px)}
+  .hero__divider{margin:16px 0 18px}
+  .hero__body{max-width:100%;line-height:1.62;margin-bottom:24px}
+  .hero__cta{justify-content:center;gap:10px;margin-bottom:24px}
+  .btn{font-size:11px;padding:13px 24px}
+  .stat-strip{justify-content:center}
+  .stat{padding:0 16px}
+  .bracket{width:32px;height:32px}
+  .bracket--tl,.bracket--tr{top:14px}
+  .bracket--bl,.bracket--br{bottom:14px}
+  .bracket--tl,.bracket--bl{left:14px}
+  .bracket--tr,.bracket--br{right:14px}
+}
+@media(max-width:400px){
+  .hero__headline{font-size:clamp(42px,11.5vw,48px)}
+  .stat-strip{flex-wrap:wrap;gap:8px}
+  .stat{padding:0 14px}
+}
+</style>
+</head>
+<body>
+<section class="hero" aria-label="Baxstar Fishing — Detroit Lakes Minnesota Ice Fishing and Fish House Rentals">
+  <div class="hero__video" id="heroVideo" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" width="1920" height="1080"></video>
+  </div>
+  <div class="hero__tint" aria-hidden="true"></div>
+  <div class="hero__veil" aria-hidden="true"></div>
+  <div class="hero__vignette" aria-hidden="true"></div>
+  <div class="bracket bracket--tl" aria-hidden="true"></div>
+  <div class="bracket bracket--tr" aria-hidden="true"></div>
+  <div class="bracket bracket--bl" aria-hidden="true"></div>
+  <div class="bracket bracket--br" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="hero__eyebrow">Detroit Lakes, MN · Ice Fishing &amp; Fish House Rentals</p>
+    <h1 class="hero__headline">
+      <span class="line">Heat is on.</span>
+      <span class="line">Holes are drilled.</span>
+      <span class="accent">Life is good.</span>
+    </h1>
+    <div class="hero__divider" aria-hidden="true">
+      <div class="hero__divider-line"></div>
+      <div class="hero__divider-dot"></div>
+    </div>
+    <p class="hero__body">Ice Castle sleeper rentals, heated day houses and guided ice fishing in Detroit Lakes, Minnesota. Every sleeper comes heated, with beds, a kitchenette and pre-drilled fishing holes.</p>
+    <nav class="hero__cta" aria-label="Primary booking actions">
+      <a href="https://fareharbor.com/embeds/book/baxstarfishing/items/?flow=576827&back=https://www.baxstarfishing.com/&g4=yes" target="_top" class="btn btn--primary" aria-label="See dates and book Baxstar trips and rentals">
+        See Dates &amp; Book
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://www.baxstarfishing.com/detroitlakesfishingreport" target="_top" class="btn btn--ghost" aria-label="Read the Detroit Lakes fishing report by Brady Baxter">Read Fishing Report</a>
+    </nav>
+    <div class="stat-strip" role="list" aria-label="Baxstar Fishing credentials">
+      <div class="stat" role="listitem"><div class="stat__num">30<em>+</em></div><div class="stat__lbl">Years Fishing</div></div>
+      <div class="stat" role="listitem"><div class="stat__num">5<em>×</em></div><div class="stat__lbl">Master Angler</div></div>
+      <div class="stat" role="listitem"><div class="stat__num">4.9<em>★</em></div><div class="stat__lbl">Google Rating</div></div>
+      <div class="stat" role="listitem"><div class="stat__num">100<em>%</em></div><div class="stat__lbl">Private Trips</div></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  // ── HERO VIDEO SOURCES ─────────────────────────────────────────
+  // Layout decides the ART (≤768px → vertical phone video, wider →
+  // horizontal video); network decides the QUALITY (Save-Data / 2g
+  // gets the 720p rendition of the SAME horizontal video, never the
+  // vertical one). The choice is re-evaluated whenever the breakpoint
+  // flips: during Wix SPA navigation the embed iframe can mount at a
+  // transient tiny width, and a one-shot check at that moment is what
+  // used to lock desktop onto the vertical mobile video.
+  // v10 (2026-11-06). Phone ONLY: Brady's woman-with-pike clip (3:4,
+  // side-cropped to 9:16) -> the vertical walleye clip -> steady Polarfest
+  // fireworks, 12.6s seamless loop. Desktop: the all-horizontal v6 loop (pike, dusk walleye group,
+  // fireworks) -- Brady: no vertical footage on desktop.
+  // Wix's "720p" of a 1080x1920 file is 406x720, so phones only drop to
+  // it on Save-Data / 2g.
+  var MOBILE_SRC       = 'https://video.wixstatic.com/video/a30e59_a056a27a11b14210a2280cda15d8b8d2/1080p/mp4/file.mp4';
+  var MOBILE_SRC_LITE  = 'https://video.wixstatic.com/video/a30e59_a056a27a11b14210a2280cda15d8b8d2/720p/mp4/file.mp4';
+  var DESKTOP_SRC      = 'https://video.wixstatic.com/video/a30e59_bb6a6c13f9f741438e8acede046391e7/1080p/mp4/file.mp4';
+  var DESKTOP_SRC_LITE = 'https://video.wixstatic.com/video/a30e59_bb6a6c13f9f741438e8acede046391e7/720p/mp4/file.mp4';
+
+  var w = document.getElementById('heroVideo');
+  var v = w && w.querySelector('video');
+  if (!v) return;
+
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  function netConstrained(){
+    return !!(conn && (conn.saveData || /2g/i.test(conn.effectiveType || '')));
+  }
+
+  var mq = window.matchMedia('(max-width:768px)');
+  var current = '';
+  var failed = {};
+
+  function pick(){
+    if (mq.matches) {
+      var m = netConstrained() ? MOBILE_SRC_LITE : MOBILE_SRC;
+      if (failed[m]) m = (m === MOBILE_SRC) ? MOBILE_SRC_LITE : MOBILE_SRC;
+      return m;
+    }
+    var d = netConstrained() ? DESKTOP_SRC_LITE : DESKTOP_SRC;
+    if (failed[d]) d = (d === DESKTOP_SRC) ? DESKTOP_SRC_LITE : DESKTOP_SRC;
+    if (failed[d]) d = MOBILE_SRC; // last resort: wrong art beats a dark hero
+    return d;
+  }
+
+  function apply(){
+    var src = pick();
+    if (src === current) return;
+    current = src;
+    w.classList.remove('is-ready');
+    v.src = src;
+    v.load();
+    v.play().catch(function(){});
+  }
+
+  // Reveal as soon as enough data exists to start playback
+  v.addEventListener('canplay', function(){
+    requestAnimationFrame(function(){ w.classList.add('is-ready'); });
+  }, {passive:true});
+
+  // If a source fails, mark it and re-pick so the hero never goes dark
+  v.addEventListener('error', function(){
+    if (!current || failed[current]) return;
+    failed[current] = true;
+    apply();
+  }, {passive:true});
+
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+  else if (mq.addListener) mq.addListener(apply);
+  // Belt and braces for iframe environments where the media-query
+  // listener is unreliable, and for bfcache restores
+  window.addEventListener('resize', apply, {passive:true});
+  window.addEventListener('pageshow', function(){
+    apply();
+    v.play().catch(function(){});
+  }, {passive:true});
+
+  apply();
+
+  // Pause when hero is offscreen (parent posts visibility messages)
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='baxstar_visibility')return;
+    try{e.data.hidden?v.pause():v.play().catch(function(){})}catch(err){}
+  },{passive:true});
+})();
+</script>
+
+<!-- IFRAME HEIGHT REPORTER — multi-signal (Wix Custom Embed auto-resize) -->
+<script>
+(function(){
+  if (window.parent === window) return;
+  var lastH = 0;
+  function report(){
+    var h = Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0,
+      document.documentElement.offsetHeight,
+      document.body ? document.body.offsetHeight : 0
+    );
+    if (h && Math.abs(h - lastH) >= 2) {
+      lastH = h;
+      try { window.parent.postMessage({ type: 'setHeight', height: h }, '*'); } catch(e){}
+      try { window.parent.postMessage({ type: 'embed-size', height: h }, '*'); } catch(e){}
+      try { window.parent.postMessage('height:' + h, '*'); } catch(e){}
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', report);
+  else report();
+  window.addEventListener('load', report);
+  window.addEventListener('resize', report);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(report);
+  if (window.ResizeObserver) {
+    try { var ro = new ResizeObserver(report); ro.observe(document.documentElement); if (document.body) ro.observe(document.body); } catch(e){}
+  }
+  if (window.MutationObserver && document.body) {
+    try { new MutationObserver(report).observe(document.body, { subtree:true, childList:true, attributes:true, attributeFilter:['class','style'] }); } catch(e){}
+  }
+  var ticks = 0;
+  var early = setInterval(function(){
+    report(); ticks++;
+    if (ticks >= 30) { clearInterval(early); setInterval(report, 1500); }
+  }, 200);
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  /* FareHarbor Lightframe bridge.
+     The Wix page loads FareHarbor's Lightframe script and listens for
+     baxstar_open_fareharbor. It answers every ping, and every open it
+     actually hands to FareHarbor, with baxstar_lightframe_ready. So a
+     booking link in this embed opens as an overlay on top of the page
+     (same as the Ice Castle pages) instead of leaving the site.
+     Works with or without an item number: no item = the full booking
+     list for the flow (every trip, winter and summer).
+     Fallbacks: if the page never answered a ping, the click is left alone
+     and the link opens FareHarbor full-page via target="_top"; if the page
+     answered pings but does not confirm the open, the same full-page link
+     is opened after a short wait. */
+  var bridgeReady = false, lastAck = 0;
+  window.addEventListener('message', function(e){
+    if (e.data && e.data.type === 'baxstar_lightframe_ready') { bridgeReady = true; lastAck = Date.now(); }
+  }, false);
+  function ping(){
+    try { window.parent.postMessage({ type:'baxstar_lightframe_ping' }, '*'); } catch(err){}
+  }
+  if (window.parent !== window) { ping(); window.addEventListener('load', ping); }
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="fareharbor.com/embeds/book"]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var item = (href.match(/\/items\/(\d+)/) || [])[1];
+    var flow = (href.match(/[?&]flow=(\d+)/) || [])[1];
+    try { window.parent.postMessage({ type:'baxstar_event', event:'book_now_click',
+          location: a.getAttribute('data-track') || 'cta' }, '*'); } catch(err){}
+    if (window.parent === window || !bridgeReady) return;   // no bridge: the link navigates normally
+    e.preventDefault();
+    var open = { type:'baxstar_open_fareharbor', shortname:'baxstarfishing' };
+    if (item) open.item = item;
+    if (flow) open.flow = flow;
+    var sentAt = Date.now();
+    try { window.parent.postMessage(open, '*'); } catch(err){}
+    setTimeout(function(){
+      if (lastAck < sentAt) { try { window.open(href, '_top'); } catch(err){} }
+    }, 700);
+  }, false);
+})();
+</script>
+</body>
+</html>
