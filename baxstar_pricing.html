@@ -181,18 +181,19 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
   font-family: var(--font-condensed);
   font-size: 11px; font-weight: 600;
   letter-spacing: 0.32em; text-transform: uppercase;
-  color: var(--red-bright); margin-bottom: 20px;
+  color: var(--red-bright); margin-bottom: clamp(40px, 4.5vw, 56px);
 }
-/* SEASON LABEL. The biggest type in the section, so nobody on the ice side of
-   the page mistakes these for winter prices (Brady, 2026-12-22). */
+/* SEASON LABEL. One line at every width, set apart from the gold script and
+   RESERVED below it by a rule and open space (Brady, 2026-12-23: "Way too big
+   on Summer Prices title. One line only."). */
 .pmin-season {
   display: block;
   font-family: var(--font-display); font-weight: 400;
-  font-size: clamp(84px, 11.5vw, 148px);
-  line-height: 0.88; letter-spacing: 0.014em; text-transform: uppercase;
-  color: var(--gold); margin: 0 0 14px;
+  font-size: clamp(44px, 5.2vw, 64px);
+  line-height: 0.95; letter-spacing: 0.03em; text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--gold); margin: 0 0 10px;
 }
-.pmin-season span { display: inline-block; }
 .pmin-eyebrow::before, .pmin-eyebrow::after {
   content: ''; width: 24px; height: 1px; background: var(--red);
 }
@@ -206,10 +207,10 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
 .pmin-italic {
   display: block;
   font-family: var(--font-accent);
-  font-style: italic; font-weight: 400;
-  font-size: 0.34em; line-height: 1;
+  font-style: italic; font-weight: 500;
+  font-size: 0.5em; line-height: 1;
   letter-spacing: 0.012em;
-  color: var(--gold); margin-bottom: -0.05em;
+  color: var(--gold); margin-bottom: 0.2em;
 }
 .pmin-subhead {
   font-size: clamp(17px, 1.6vw, 21px);
@@ -477,7 +478,7 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
 }
 .pmin-row__amount {
   font-family: var(--font-display);
-  font-size: clamp(30px, 4vw, 44px);
+  font-size: clamp(24px, 2.4vw, 32px);
   line-height: 1; letter-spacing: 0.012em;
   color: var(--white);
 }
@@ -730,7 +731,7 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
 }
 .pmin-price-amount {
   font-family: var(--font-display);
-  font-size: 54px; line-height: 1; color: var(--white);
+  font-size: 42px; line-height: 1; color: var(--white);
   transition: opacity 0.1s;
   letter-spacing: 0.012em;
 }
@@ -836,13 +837,13 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
 @media (max-width: 500px) {
   .pmin-eyebrow { font-size: 10.5px; letter-spacing: 0.16em; gap: 10px; white-space: nowrap; }
   .pmin-eyebrow::before, .pmin-eyebrow::after { width: 16px; flex: none; }
-  .pmin-italic { font-size: 0.42em; margin-bottom: 0.18em; }
+  .pmin-italic { font-size: 0.54em; margin-bottom: 0.2em; }
   .pmin-row { grid-template-columns: 1fr auto; }
   .pmin-row__num { display: none; }
   .pmin-row__title { font-size: 26px; }
-  .pmin-row__amount { font-size: 30px; }
+  .pmin-row__amount { font-size: 22px; }
   .pmin-row__sub { font-size: 15.5px; }
-  .pmin-price-amount { font-size: 46px; }
+  .pmin-price-amount { font-size: 36px; }
   .pmin-modal-cta-row { flex-direction: column; }
   .pmin-toggle-row { gap: 4px; }
   .pmin-toggle-pill { font-size: 11.5px; padding: 9px 4px; letter-spacing: 0.04em; min-width: 48px; }
@@ -860,7 +861,7 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
   <div class="pricing-min__inner">
 
     <header class="pmin-header reveal">
-      <p class="pmin-season"><span>Summer</span> <span>Prices</span></p>
+      <p class="pmin-season">Summer Prices</p>
       <p class="pmin-eyebrow">2026 season, Detroit Lakes, MN</p>
       <h2 class="pmin-headline" id="pmin-h2">
         <span class="pmin-italic">Your water. Your day.</span>
