@@ -40,7 +40,9 @@ html, body { height: auto; min-height: 0; overflow: hidden; }
 
 .seasonal-cta__sub { font-family: var(--font-accent); font-size: clamp(18px, 2vw, 22px); font-style: italic; color: var(--light-slate); max-width: 560px; margin: 0 auto 40px; line-height: 1.6; }
 .seasonal-cta__actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-.seasonal-cta__note { margin-top: 24px; font-size: 13px; color: var(--slate); display: flex; align-items: center; justify-content: center; gap: 8px; }
+.seasonal-cta__note { margin-top: 24px; font-size: 13px; color: var(--light-slate); display: flex; align-items: center; justify-content: center; gap: 8px; }
+.seasonal-cta__note svg { flex: none; }
+@media (max-width: 720px) { .seasonal-cta__note { display: block; line-height: 1.5; } .seasonal-cta__note svg { display: inline-block; margin-right: 6px; } }
 
 /* ───────── SLANT BUTTONS — site canonical (.bx-btn pattern) ───────── */
 .btn-primary,
