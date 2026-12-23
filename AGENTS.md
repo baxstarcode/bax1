@@ -36,3 +36,23 @@ Nothing seasonal gets thrown away. Each season keeps its own file.
 | Hero | `baxstar_hero_video_banner_ice_fishing.html` | `baxstar_hero_video_banner_summer.html` |
 | Homepage FAQ | `baxstar_faq_light_ice_fishing.html` | `baxstar_faq_light_summer.html` |
 | Final booking card | `baxstar_CTA_ice_fishing.html` | `baxstar_CTA.html` |
+
+## 5. Homepage map (live and checked December 22, 2026)
+
+Each file below matched the live Wix box by SHA-256 on that date. The Wix box is the component id in the page.
+
+| Section | File | Wix box | Phone height | Desktop height |
+|---|---|---|---|---|
+| Hero | `baxstar_hero_video_banner_ice_fishing.html` | `comp-mno6n7q1` | 582 | 780 |
+| Experiences and ice photos | `baxstar_experiences.html` | `comp-mp27hkzs` | 3523 | 2016 |
+| Your guide | `baxstar_guide.html` | `comp-mp27mao7` | 2043 | 1253 |
+| The boat | `baxstar_boat_embed.html` | `comp-mrg4br7y` | 398 | 673 |
+| Reviews | `baxstar_testimonials.html` | `comp-mo5ho1dp` | 1684 | 1112 |
+| What's included | `baxstar_whats_included.html` | `comp-mod8wiuu` | 1912 | 1069 |
+| Ice houses banner | native Wix, no file | `comp-mxy4106l` | 452 | 733 |
+| Summer prices | `baxstar_pricing.html` | `comp-mo2lghym` | 1881 | 1789 |
+| Questions | `baxstar_faq_light_summer.html` | `comp-mptgd1wp` | 992 | 981 |
+| Final booking card | `baxstar_CTA_ice_fishing.html` | `comp-mo2lkyoi` | 624 | 573 |
+| Press names | `baxstar_press_strip.html` | `comp-moavg92f` | 205 | 178 |
+
+The ice houses banner is built from native Wix parts. Its look: site title font (Bebas Neue) for the heading and house names, Barlow for labels and buttons, gold `#C9A84C`, button red `#C1272D`, fade from `#08080A` to `#3D0A0E`. The slant lives in each button's own style (`transform: skewX(-12deg)` on the button, `skewX(12deg)` on its label), so no site-wide code is involved.
