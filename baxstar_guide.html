@@ -227,7 +227,7 @@ img { display: block; max-width: 100%; }
 }
 .cred__label {
   font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--slate);
+  color: var(--light-slate);
 }
 .guide__media {
   display: flex; align-items: center; gap: 24px;
@@ -236,30 +236,32 @@ img { display: block; max-width: 100%; }
 }
 .guide__media-label {
   font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
-  color: var(--slate); white-space: nowrap;
+  color: var(--light-slate); white-space: nowrap;
 }
 .guide__media-logos { display: flex; gap: 28px; align-items: center; }
 .media-logo {
   font-family: var(--font-body); font-weight: 700;
-  font-size: 15px; color: rgba(240,236,228,0.2);
+  font-size: 15px; color: rgba(240,236,228,0.58);
   letter-spacing: 1.5px; text-transform: uppercase;
   transition: color 0.35s;
 }
-.media-logo:hover { color: rgba(240,236,228,0.6); }
+.media-logo:hover { color: rgba(240,236,228,0.92); }
 @media (max-width: 1024px) {
   .guide__grid { grid-template-columns: 1fr; gap: 48px; }
   .guide__photo-accent { right: 0; bottom: -20px; }
 }
 @media (max-width: 640px) {
-  .guide__credentials { grid-template-columns: 1fr; }
+  .guide__credentials { grid-template-columns: 1fr 1fr; gap: 10px; }
 
   /* Keep the slanted CTA inside the viewport — the long label + skew was
      overflowing horizontally on narrow phones. Cap width, lighten padding
      and tracking, and let the label wrap if it still needs to. */
   .guide__closer .btn-primary {
     max-width: 100%;
-    padding: 14px 22px;
-    letter-spacing: 0.12em;
+    padding: 15px 16px;
+    font-size: 12.5px;
+    gap: 8px;
+    letter-spacing: 0.06em;
     white-space: normal;
     text-align: center;
   }

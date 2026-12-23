@@ -9,16 +9,16 @@
 <meta property="og:url" content="https://www.baxstarfishing.com"/>
 <meta property="og:site_name" content="Baxstar Fishing"/>
 <meta property="og:title" content="Baxstar Fishing — Detroit Lakes Private Guided Fishing"/>
-<meta property="og:description" content="Private guided fishing, ice fishing, Ice Castle sleeper rentals, pontoon rentals, and guided lake tours across Detroit Lakes and the 412 lakes within 25 miles.[...] "/>
+<meta property="og:description" content="Private guided fishing, ice fishing, Ice Castle sleeper rentals, pontoon rentals, and lake cruises across Detroit Lakes and the 412 lakes within 25 miles.[...] "/>
 <meta property="og:image" content="https://static.wixstatic.com/media/a30e59_3f9317aa58dc475e9684360413f33ba8~mv2.jpg"/>
 <meta property="og:locale" content="en_US"/>
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Baxstar Fishing — Detroit Lakes Private Guided Fishing"/>
-<meta name="twitter:description" content="Private guided fishing, ice fishing, Ice Castle sleeper rentals, pontoon rentals, and guided lake tours across Detroit Lakes and the 412 lakes within 25 miles[...] "/>
+<meta name="twitter:description" content="Private guided fishing, ice fishing, Ice Castle sleeper rentals, pontoon rentals, and lake cruises across Detroit Lakes and the 412 lakes within 25 miles[...] "/>
 <meta name="twitter:image" content="https://static.wixstatic.com/media/a30e59_3f9317aa58dc475e9684360413f33ba8~mv2.jpg"/>
-<meta name="description" content="Baxstar Fishing experiences in Detroit Lakes, MN — private guided fishing, ice fishing, Ice Castle sleeper rentals, pontoon rentals, and guided lake tours.">
+<meta name="description" content="Baxstar Fishing experiences in Detroit Lakes, MN — private guided fishing, ice fishing, Ice Castle sleeper rentals, pontoon rentals, and lake cruises.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -253,6 +253,53 @@ html:not(.exp-touch) .exp-card:hover .exp-card__arrow,
 @media (max-width: 1024px) { .exp-card { flex: 0 0 calc((100% - 2px) / 2); } }
 @media (max-width: 640px)  { .exp-card { flex: 0 0 100%; } }
 
+  /* Ice promise: second thing under the hero video (Brady, Dec 21 2026) */
+  .experiences { padding-top: clamp(28px, 3vw, 44px); }
+  .ice-promise { max-width: 880px; margin: 0 auto clamp(44px, 5.5vw, 72px); padding: clamp(16px, 2vw, 22px) clamp(18px, 2.4vw, 28px);
+    display: flex; align-items: center; gap: 16px; border: 1px solid rgba(201,168,76,0.45); background: rgba(201,168,76,0.07); }
+  .ice-promise__icon { flex-shrink: 0; color: var(--gold); }
+  .ice-promise p { font-family: var(--font-body); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.5; color: var(--cream); }
+  .ice-promise strong { font-weight: 600; color: var(--warm-white); }
+  .ice-promise span { display: block; margin-top: 4px; font-size: 0.8em; color: var(--light-slate); }
+  @media (max-width: 920px) { .ice-promise { margin-left: 16px; margin-right: 16px; } }
+  @media (max-width: 640px) { .ice-promise { gap: 12px; align-items: flex-start; } .ice-promise__icon { width: 24px; height: 24px; margin-top: 2px; } }
+
+  /* Short card text on phones so the photo shows (Brady, Dec 21 2026) */
+  .d-short { display: none; }
+  @media (max-width: 640px) {
+    .exp-card { aspect-ratio: 2/3; --exp-pad: 16px; }
+    .d-full { display: none; }
+    .d-short { display: inline; }
+    .exp-card__tag { font-size: 10.5px; letter-spacing: 2.2px; margin-bottom: 6px; text-shadow: 0 1px 2px rgba(0,0,0,0.9), 0 0 8px rgba(0,0,0,0.6); }
+    .exp-card__title { font-size: 25px; margin-bottom: 6px; }
+    .exp-card__desc { font-size: 13.5px; line-height: 1.45; margin-bottom: 10px; max-width: none; }
+    .exp-card__overlay { background: linear-gradient(180deg, transparent 54%, rgba(8,8,10,0.62) 72%, rgba(8,8,10,0.92) 100%); }
+    .exp-card__price span { color: var(--bone); font-weight: 400; }
+    /* Two-tone headings break between the two phrases, never inside one */
+    .section-title > span, .ice-pics__title > span:not(.sr-only) { display: block; }
+    .exp-card__text::before { inset: -36px calc(-1 * var(--exp-pad)) calc(-1 * var(--exp-pad));
+      background: linear-gradient(180deg, rgba(8,8,10,0) 0, rgba(8,8,10,0.78) 36px, rgba(8,8,10,0.9) 100%); }
+    .exp-card.is-shown .exp-card__img { filter: brightness(0.96); }
+    .exp-card__arrow { top: 14px; right: 14px; width: 32px; height: 32px; }
+  }
+
+  /* From The Ice photo strip */
+  .ice-pics { max-width: var(--max-w); margin: clamp(44px, 5vw, 72px) auto 0; }
+  .ice-pics__head { text-align: center; padding: 0 16px; margin-bottom: 18px; }
+  .ice-pics__head .section-tag { margin-bottom: 8px; }
+  .ice-pics__title { font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px); line-height: 1; letter-spacing: 0.012em; text-transform: uppercase; color: var(--warm-white); margin-bottom: 8px; }
+  .ice-pics__title span { color: var(--red-bright); }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .ice-pics__wrap { position: relative; }
+  .ice-pics__row { display: flex; gap: 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 4px; }
+  .ice-pics__row::-webkit-scrollbar { display: none; }
+  .ice-pics__item { flex: 0 0 260px; aspect-ratio: 3/4; scroll-snap-align: start; background: var(--dark); overflow: hidden; }
+  .ice-pics__item img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+  .ice-pics__btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(240,236,228,0.4); background: rgba(8,8,10,0.7); color: var(--cream); font-size: 28px; line-height: 1; cursor: pointer; z-index: 2; }
+  .ice-pics__btn--prev { left: 12px; } .ice-pics__btn--next { right: 12px; }
+  html.exp-touch .ice-pics__btn { display: none; }
+  @media (max-width: 640px) { .ice-pics__item { flex-basis: 72vw; } .ice-pics__btn { display: none; } }
 </style>
 
 <script type="application/ld+json">
@@ -261,17 +308,18 @@ html:not(.exp-touch) .exp-card:hover .exp-card__arrow,
   "@type": "LocalBusiness",
   "name": "Baxstar Fishing",
   "url": "https://www.baxstarfishing.com",
-  "description": "Private guided fishing, ice fishing, Ice Castle sleeper rentals, pontoon rentals, and guided lake tours on Detroit Lakes, Minnesota.",
+  "description": "Private guided fishing, ice fishing, Ice Castle sleeper rentals, pontoon rentals, and lake cruises on Detroit Lakes, Minnesota.",
   "address": { "@type": "PostalAddress", "addressLocality": "Detroit Lakes", "addressRegion": "MN", "addressCountry": "US" },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Baxstar Fishing Experiences — Detroit Lakes, MN",
     "itemListElement": [
-      { "@type": "Offer", "name": "Private Guided Fishing Trip", "price": "451", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.baxstarfishing.com/fishing-trip" },
-      { "@type": "Offer", "name": "Ice Fishing — Day House, Sleeper & Guided Trip", "price": "175", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.baxstarfishing.com/icefishing" },
-      { "@type": "Offer", "name": "Ice Castle Sleeper Rental — Multi-Day", "price": "795", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.baxstarfishing.com/ice-castle-rentals" },
+      { "@type": "Offer", "name": "Private Guided Fishing Trip", "price": "450", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.baxstarfishing.com/fishing-trip" },
+      { "@type": "Offer", "name": "Ice Fishing — Day House, Sleeper & Guided Trip", "price": "155", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.baxstarfishing.com/icefishing" },
+      { "@type": "Offer", "name": "Ice Castle Sleeper Rental", "price": "475", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.baxstarfishing.com/ice-castle-rentals" },
+      { "@type": "Offer", "name": "Date Night on the Ice", "price": "155", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.baxstarfishing.com/datenight" },
       { "@type": "Offer", "name": "Pontoon Rental — Detroit Lakes Area", "price": "450", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.baxstaroutdoors.com/detroit-lakes-pontoon-rentals" },
-      { "@type": "Offer", "name": "Guided Lake Tour", "price": "375", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.baxstaroutdoors.com/laketours" }
+      { "@type": "Offer", "name": "Lake Cruise", "price": "420", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://www.baxstaroutdoors.com/laketours" }
     ]
   }
 }
@@ -281,6 +329,11 @@ html:not(.exp-touch) .exp-card:hover .exp-card__arrow,
 
 
 <section class="experiences" id="experiences">
+  <div class="ice-promise" role="note">
+    <svg class="ice-promise__icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+    <p><strong>If the ice isn’t safe on the day of your trip, you get a 100% refund, or a new date if you’d rather.</strong> <span>Baxstar staff determine ice safety based on experience and best practices.</span></p>
+  </div>
+  
   <div class="container">
     <div class="experiences__header reveal">
       <div class="section-tag" style="justify-content: center;">Select Your Experience</div>
@@ -290,33 +343,14 @@ html:not(.exp-touch) .exp-card:hover .exp-card__arrow,
   <div class="container">
     <div class="experiences__grid">
 
-      <a href="https://fareharbor.com/embeds/book/baxstarfishing/items/?flow=576827&back=https://www.baxstarfishing.com/&g4=yes" target="_top" class="exp-card reveal" aria-label="Book guided fishing trip">
-        <div class="exp-card__img" style="background-image: url('https://static.wixstatic.com/media/a30e59_4c1536268b9b43239f953e0ab3a6fd4c~mv2.webp');"></div>
-        <div class="exp-card__overlay">
-          <div class="exp-card__text">
-          <div class="exp-card__tag">Signature Experience</div>
-          <div class="exp-card__title">Guided Fishing</div>
-          <div class="exp-card__desc">
-            Private guided walleye, bass, pike, and crappie trips across Detroit Lake, Pelican, Sallie, Lida, Big Cormorant — and <strong>the 412 lakes within 25 miles of Detroit Lakes</strong>. Vexus boat, top electronics, and a fully private trip with Brady.
-          </div>
-          <div class="exp-card__price">From $451 <span>/ 4-hour trip</span></div>
-          </div>
-        </div>
-        <div class="exp-card__arrow">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-        </div>
-      </a>
-
       <a href="https://www.baxstarfishing.com/icefishing" target="_top" class="exp-card reveal" aria-label="Explore ice fishing — day houses, sleepers, and guided trips">
         <div class="exp-card__img" style="background-image: url('https://static.wixstatic.com/media/a30e59_02edfd9fd4eb4d3db01fa3856cccc1d8~mv2.webp');"></div>
         <div class="exp-card__overlay">
           <div class="exp-card__text">
           <div class="exp-card__tag">Winter Season</div>
           <div class="exp-card__title">Ice Fishing</div>
-          <div class="exp-card__desc">
-            Heated day houses, premium Ice Castle sleepers, and fully guided trips — <strong>pre-drilled, pre-heated, and placed on active fish</strong>. The only ice fishing service in the region offering this full spectrum.
-          </div>
-          <div class="exp-card__price">From $175 <span>/ day house</span></div>
+          <div class="exp-card__desc"><span class="d-full">Heated day houses, premium Ice Castle sleepers, and fully guided trips — <strong>pre-drilled, pre-heated, and placed on active fish</strong>.</span><span class="d-short">Heated day houses, Ice Castle sleepers, and guided trips, <strong>pre-drilled and on active fish</strong>.</span></div>
+          <div class="exp-card__price">From $155 <span>/ day house</span></div>
           </div>
         </div>
         <div class="exp-card__arrow">
@@ -330,10 +364,38 @@ html:not(.exp-touch) .exp-card:hover .exp-card__arrow,
           <div class="exp-card__text">
           <div class="exp-card__tag">Overnight On Ice</div>
           <div class="exp-card__title">Ice Castle Rentals</div>
-          <div class="exp-card__desc">
-            Clean, comfortable, professionally maintained Ice Castle sleeper houses — <strong>insulated heated interior, private bathroom, kitchenette, generator, and 6+ fishing holes with rattle reels</strong>.
+          <div class="exp-card__desc"><span class="d-full">Clean, comfortable, professionally maintained Ice Castle sleeper houses — <strong>insulated heated interior, private bathroom, kitchenette, generator, and 6+ fishing holes with rattle reels</strong>.</span><span class="d-short">Heated Ice Castle sleepers with a <strong>private bathroom, kitchenette, and 6+ holes</strong>.</span></div>
+          <div class="exp-card__price">From $475 <span>/ night</span></div>
           </div>
-          <div class="exp-card__price">From $795 <span>/ multi-day</span></div>
+        </div>
+        <div class="exp-card__arrow">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </div>
+      </a>
+
+      <a href="https://www.baxstarfishing.com/datenight" target="_top" class="exp-card reveal" aria-label="Date Night on the Ice for two">
+        <div class="exp-card__img" style="background-image: url('https://static.wixstatic.com/media/a30e59_274699a62119474e94074ec80e6c0b82~mv2.jpg');"></div>
+        <div class="exp-card__overlay">
+          <div class="exp-card__text">
+          <div class="exp-card__tag">For Two</div>
+          <div class="exp-card__title">Date Night on the Ice</div>
+          <div class="exp-card__desc"><span class="d-full">An Ice Castle set for two, with the heat on when you arrive. <strong>Sunday through Thursday in January and February, 5:30 PM start</strong>.</span><span class="d-short">An Ice Castle for two, heated when you arrive. <strong>Sun to Thu, Jan and Feb, 5:30 PM.</strong></span></div>
+          <div class="exp-card__price">From $155 <span>/ for two</span></div>
+          </div>
+        </div>
+        <div class="exp-card__arrow">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </div>
+      </a>
+
+      <a href="https://fareharbor.com/embeds/book/baxstarfishing/items/?flow=576827&back=https://www.baxstarfishing.com/&g4=yes" target="_top" class="exp-card reveal" aria-label="Book guided fishing trip">
+        <div class="exp-card__img" style="background-image: url('https://static.wixstatic.com/media/a30e59_4c1536268b9b43239f953e0ab3a6fd4c~mv2.webp');"></div>
+        <div class="exp-card__overlay">
+          <div class="exp-card__text">
+          <div class="exp-card__tag">Signature Experience</div>
+          <div class="exp-card__title">Guided Fishing</div>
+          <div class="exp-card__desc"><span class="d-full">Private guided walleye, bass, pike, and crappie trips across Detroit Lake, Pelican, Sallie, Lida, Big Cormorant — and <strong>the 412 lakes within 25 miles of Detroit Lakes</strong>. Vexus boat, top electronics, and a fully private trip with Brady.</span><span class="d-short">Private walleye, bass, pike, and crappie trips with <strong>Brady on the Vexus</strong>.</span></div>
+          <div class="exp-card__price">From $450 <span>/ 4-hour trip</span></div>
           </div>
         </div>
         <div class="exp-card__arrow">
@@ -347,9 +409,7 @@ html:not(.exp-touch) .exp-card:hover .exp-card__arrow,
           <div class="exp-card__text">
           <div class="exp-card__tag">Summer · Baxstar Outdoors <svg class="exp-card__ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
           <div class="exp-card__title">Pontoon Rentals</div>
-          <div class="exp-card__desc">
-            22′ Sylvan Mirage with a <strong>115 hp Yamaha, electric anchor with remote, Humminbird HD mapping</strong> with fishing hot spots, and a tow swing for tubes and skis.
-          </div>
+          <div class="exp-card__desc"><span class="d-full">22′ Sylvan Mirage with a <strong>115 hp Yamaha, electric anchor with remote, Humminbird HD mapping</strong> with fishing hot spots, and a tow swing for tubes and skis.</span><span class="d-short">22′ Sylvan Mirage, <strong>115 hp Yamaha</strong>, Humminbird mapping, and a tow swing.</span></div>
           <div class="exp-card__price">From $450 <span>/ day</span></div>
           </div>
         </div>
@@ -358,16 +418,14 @@ html:not(.exp-touch) .exp-card:hover .exp-card__arrow,
         </div>
       </a>
 
-      <a href="https://www.baxstaroutdoors.com/laketours" class="exp-card reveal" target="_blank" rel="noopener" aria-label="Guided lake tours on Baxstar Outdoors (opens in a new tab)">
+      <a href="https://www.baxstaroutdoors.com/laketours" class="exp-card reveal" target="_blank" rel="noopener" aria-label="Lake cruises on Baxstar Outdoors (opens in a new tab)">
         <div class="exp-card__img" style="background-image: url('https://static.wixstatic.com/media/a30e59_0c9c641a24f64a5a9b9be1af42f53635~mv2.webp');"></div>
         <div class="exp-card__overlay">
           <div class="exp-card__text">
           <div class="exp-card__tag">All Ages · Baxstar Outdoors <svg class="exp-card__ext" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
-          <div class="exp-card__title">Guided Lake Tours</div>
-          <div class="exp-card__desc">
-            A two-hour guided cruise with Brady — <strong>owner, fishing guide, and local history teacher</strong>. Hear the story of Detroit Lake, the town, and the area's lake country. Up to 11 guests.
-          </div>
-          <div class="exp-card__price">From $375 <span>/ 2-hour tour</span></div>
+          <div class="exp-card__title">Lake Cruises</div>
+          <div class="exp-card__desc"><span class="d-full">A private cruise of up to 4 hours with Brady, <strong>owner, fishing guide, and local history teacher</strong>. Hear the story of Detroit Lake, the town, and the area's lake country. Up to 11 guests.</span><span class="d-short">A private cruise of up to 4 hours with Brady, <strong>local history teacher</strong>. Up to 11 guests.</span></div>
+          <div class="exp-card__price">From $420 <span>/ 2 to 4 hours</span></div>
           </div>
         </div>
         <div class="exp-card__arrow">
@@ -376,6 +434,32 @@ html:not(.exp-touch) .exp-card:hover .exp-card__arrow,
       </a>
 
     </div>
+
+    <div class="ice-pics" aria-labelledby="ice-pics-title">
+    <div class="ice-pics__head">
+      <div class="section-tag" style="justify-content: center;">From The Ice</div>
+      <h2 class="ice-pics__title" id="ice-pics-title">REAL CATCHES. <span>REAL CLIENTS.</span><span class="sr-only"> — Walleye, pike, crappie, and bass caught ice fishing near Detroit Lakes, Minnesota with Baxstar Fishing</span></h2>
+    </div>
+    <div class="ice-pics__wrap">
+      <button class="ice-pics__btn ice-pics__btn--prev" type="button" aria-label="Previous photos">&#8249;</button>
+      <div class="ice-pics__row" tabindex="0" aria-label="Ice catch photos, scroll sideways">
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_b5a49624f4504e27a754180c36248892~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_b5a49624f4504e27a754180c36248892.jpg" srcset="https://static.wixstatic.com/media/a30e59_b5a49624f4504e27a754180c36248892~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_b5a49624f4504e27a754180c36248892.jpg 360w, https://static.wixstatic.com/media/a30e59_b5a49624f4504e27a754180c36248892~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_b5a49624f4504e27a754180c36248892.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Young angler holding up a big crappie inside a heated ice house"></figure>
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_136d528ea30a482eb5636c7da3dfe597~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_136d528ea30a482eb5636c7da3dfe597.jpg" srcset="https://static.wixstatic.com/media/a30e59_136d528ea30a482eb5636c7da3dfe597~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_136d528ea30a482eb5636c7da3dfe597.jpg 360w, https://static.wixstatic.com/media/a30e59_136d528ea30a482eb5636c7da3dfe597~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_136d528ea30a482eb5636c7da3dfe597.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Angler holding a long northern pike inside an ice house"></figure>
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_14228ce3b1274ac9b8aa238280a8a95f~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_14228ce3b1274ac9b8aa238280a8a95f.jpg" srcset="https://static.wixstatic.com/media/a30e59_14228ce3b1274ac9b8aa238280a8a95f~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_14228ce3b1274ac9b8aa238280a8a95f.jpg 360w, https://static.wixstatic.com/media/a30e59_14228ce3b1274ac9b8aa238280a8a95f~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_14228ce3b1274ac9b8aa238280a8a95f.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Angler holding up a big walleye inside an Ice Castle"></figure>
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_3e556f7c76f84e298647cc4316e0e4da~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_3e556f7c76f84e298647cc4316e0e4da.jpg" srcset="https://static.wixstatic.com/media/a30e59_3e556f7c76f84e298647cc4316e0e4da~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_3e556f7c76f84e298647cc4316e0e4da.jpg 360w, https://static.wixstatic.com/media/a30e59_3e556f7c76f84e298647cc4316e0e4da~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_3e556f7c76f84e298647cc4316e0e4da.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Angler on a sunny frozen lake holding a bass"></figure>
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_ac9ad124581243d1bb11a9450b156cb3~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_ac9ad124581243d1bb11a9450b156cb3.jpg" srcset="https://static.wixstatic.com/media/a30e59_ac9ad124581243d1bb11a9450b156cb3~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_ac9ad124581243d1bb11a9450b156cb3.jpg 360w, https://static.wixstatic.com/media/a30e59_ac9ad124581243d1bb11a9450b156cb3~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_ac9ad124581243d1bb11a9450b156cb3.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Smiling young angler with a walleye inside a heated fish house"></figure>
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_7cca88cdf1274151813ac72cbc24b927~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_7cca88cdf1274151813ac72cbc24b927.jpg" srcset="https://static.wixstatic.com/media/a30e59_7cca88cdf1274151813ac72cbc24b927~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_7cca88cdf1274151813ac72cbc24b927.jpg 360w, https://static.wixstatic.com/media/a30e59_7cca88cdf1274151813ac72cbc24b927~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_7cca88cdf1274151813ac72cbc24b927.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Angler holding a long northern pike inside an ice house"></figure>
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_4a31335d4a8b431a90116b08e3bc37de~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_4a31335d4a8b431a90116b08e3bc37de.jpg" srcset="https://static.wixstatic.com/media/a30e59_4a31335d4a8b431a90116b08e3bc37de~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_4a31335d4a8b431a90116b08e3bc37de.jpg 360w, https://static.wixstatic.com/media/a30e59_4a31335d4a8b431a90116b08e3bc37de~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_4a31335d4a8b431a90116b08e3bc37de.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Angler holding a big crappie inside an ice house"></figure>
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_6905e72a168245728b843e9935470624~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_6905e72a168245728b843e9935470624.jpg" srcset="https://static.wixstatic.com/media/a30e59_6905e72a168245728b843e9935470624~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_6905e72a168245728b843e9935470624.jpg 360w, https://static.wixstatic.com/media/a30e59_6905e72a168245728b843e9935470624~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_6905e72a168245728b843e9935470624.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Angler holding a big walleye beside an ice shelter at sunset"></figure>
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_c8313467ec5d48049aba5318e606a5ce~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_c8313467ec5d48049aba5318e606a5ce.jpg" srcset="https://static.wixstatic.com/media/a30e59_c8313467ec5d48049aba5318e606a5ce~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_c8313467ec5d48049aba5318e606a5ce.jpg 360w, https://static.wixstatic.com/media/a30e59_c8313467ec5d48049aba5318e606a5ce~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_c8313467ec5d48049aba5318e606a5ce.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Young angler holding a big crappie on the frozen lake"></figure>
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_9adeb96f652343919b4a14ca97154893~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_9adeb96f652343919b4a14ca97154893.jpg" srcset="https://static.wixstatic.com/media/a30e59_9adeb96f652343919b4a14ca97154893~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_9adeb96f652343919b4a14ca97154893.jpg 360w, https://static.wixstatic.com/media/a30e59_9adeb96f652343919b4a14ca97154893~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_9adeb96f652343919b4a14ca97154893.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Angler holding a walleye inside a Baxstar fish house"></figure>
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_6f3747b2a6934069908aeaefdee1a9c6~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_6f3747b2a6934069908aeaefdee1a9c6.jpg" srcset="https://static.wixstatic.com/media/a30e59_6f3747b2a6934069908aeaefdee1a9c6~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_6f3747b2a6934069908aeaefdee1a9c6.jpg 360w, https://static.wixstatic.com/media/a30e59_6f3747b2a6934069908aeaefdee1a9c6~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_6f3747b2a6934069908aeaefdee1a9c6.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Angler holding a long northern pike inside an ice house"></figure>
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_fa8e919bbc774c87afcdde2a482d6c40~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_fa8e919bbc774c87afcdde2a482d6c40.jpg" srcset="https://static.wixstatic.com/media/a30e59_fa8e919bbc774c87afcdde2a482d6c40~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_fa8e919bbc774c87afcdde2a482d6c40.jpg 360w, https://static.wixstatic.com/media/a30e59_fa8e919bbc774c87afcdde2a482d6c40~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_fa8e919bbc774c87afcdde2a482d6c40.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Angler holding a walleye on the ice beside a fish house trailer"></figure>
+      <figure class="ice-pics__item"><img src="https://static.wixstatic.com/media/a30e59_c1b8a84f707c4a168d68ad33a580ba34~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_c1b8a84f707c4a168d68ad33a580ba34.jpg" srcset="https://static.wixstatic.com/media/a30e59_c1b8a84f707c4a168d68ad33a580ba34~mv2.jpg/v1/fill/w_360,h_480,al_c,q_80,enc_auto/a30e59_c1b8a84f707c4a168d68ad33a580ba34.jpg 360w, https://static.wixstatic.com/media/a30e59_c1b8a84f707c4a168d68ad33a580ba34~mv2.jpg/v1/fill/w_540,h_720,al_c,q_80,enc_auto/a30e59_c1b8a84f707c4a168d68ad33a580ba34.jpg 540w" sizes="(max-width: 640px) 72vw, 260px" width="360" height="480" loading="lazy" decoding="async" alt="Young angler holding up a big crappie inside an ice house"></figure>
+      </div>
+      <button class="ice-pics__btn ice-pics__btn--next" type="button" aria-label="Next photos">&#8250;</button>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -580,6 +664,12 @@ html:not(.exp-touch) .exp-card:hover .exp-card__arrow,
     }, 700);
   }, false);
 })();
+</script>
+<script>
+(function(){var r=document.querySelector('.ice-pics__row');if(!r)return;
+function step(d){r.scrollBy({left:d*Math.max(260,r.clientWidth*0.8),behavior:'smooth'});}
+var p=document.querySelector('.ice-pics__btn--prev'),n=document.querySelector('.ice-pics__btn--next');
+if(p)p.addEventListener('click',function(){step(-1);});if(n)n.addEventListener('click',function(){step(1);});})();
 </script>
 </body>
 </html>
