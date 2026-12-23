@@ -37,7 +37,7 @@ Nothing seasonal gets thrown away. Each season keeps its own file.
 | Homepage FAQ | `baxstar_faq_light_ice_fishing.html` | `baxstar_faq_light_summer.html` |
 | Final booking card | `baxstar_CTA_ice_fishing.html` | `baxstar_CTA.html` |
 
-## 5. Homepage map (live and checked December 22, 2026)
+## 5. Homepage map (live and checked December 22, 2026; What's included and Summer prices December 23)
 
 Each file below matched the live Wix box by SHA-256 on that date. The Wix box is the component id in the page.
 
@@ -48,11 +48,21 @@ Each file below matched the live Wix box by SHA-256 on that date. The Wix box is
 | Your guide | `baxstar_guide.html` | `comp-mp27mao7` | 2043 | 1253 |
 | The boat | `baxstar_boat_embed.html` | `comp-mrg4br7y` | 398 | 673 |
 | Reviews | `baxstar_testimonials.html` | `comp-mo5ho1dp` | 1684 | 1112 |
-| What's included | `baxstar_whats_included.html` | `comp-mod8wiuu` | 1912 | 1069 |
+| What's included | `baxstar_whats_included.html` | `comp-mod8wiuu` | 1964 | 1140 |
 | Ice houses banner | native Wix, no file | `comp-mxy4106l` | 452 | 733 |
-| Summer prices | `baxstar_pricing.html` | `comp-mo2lghym` | 1881 | 1789 |
+| Summer prices | `baxstar_pricing.html` | `comp-mo2lghym` | 1800 | 1671 |
 | Questions | `baxstar_faq_light_summer.html` | `comp-mptgd1wp` | 992 | 981 |
 | Final booking card | `baxstar_CTA_ice_fishing.html` | `comp-mo2lkyoi` | 624 | 573 |
 | Press names | `baxstar_press_strip.html` | `comp-moavg92f` | 205 | 178 |
 
 The ice houses banner is built from native Wix parts. Its look: site title font (Bebas Neue) for the heading and house names, Barlow for labels and buttons, gold `#C9A84C`, button red `#C1272D`, fade from `#08080A` to `#3D0A0E`. The slant lives in each button's own style (`transform: skewX(-12deg)` on the button, `skewX(12deg)` on its label), so no site-wide code is involved.
+
+## 6. Ice fishing page, phones (December 23, 2026)
+
+`/icefishing` is native Wix (page `xhyqm`). Its phone view has its own parts, and desktop does not share them:
+
+- Photo on top of the page, black panel behind the text, six photo carousels, seven gold dividers: added in the phone view only.
+- The six small house photos are hidden on phones (`mobile.hiddenComponents.hide`) and still show on desktop. Removing them in the phone view without that call brings them back on the next save.
+- The slanted red buttons are a phone-only style on the same buttons. Desktop buttons are unchanged.
+- Text spacing can't be set for phones alone in the Wix editor, so it lives in `wix-custom-code/wix_ice_phone_spacing.html` (Wix Custom Code "Ice Fishing phone spacing (phones only)", Head). It does not show in the editor or in preview. A change there goes live at once, with no publish.
+- The two header buttons (Fishing Report, Book Now) are phone-only parts of the site header, 96 x 28, same text size.
