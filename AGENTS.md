@@ -51,13 +51,15 @@ Each file below matched the live Wix box by SHA-256 on that date. The Wix box is
 | What's included | `baxstar_whats_included.html` | `comp-mod8wiuu` | 1964 | 1140 |
 | Ice houses banner | native Wix, no file | `comp-mxy4106l` | 452 | 733 |
 | Summer prices | `baxstar_pricing.html` | `comp-mo2lghym` | 1800 | 1671 |
-| Questions | `baxstar_faq_light_ice_fishing.html` | `comp-mptgd1wp` | 1117 | 1107 |
+| Questions | `baxstar_faq_light_ice_fishing.html` | `comp-mptgd1wp` | 1231 | 1196 |
 | Final booking card | `baxstar_CTA_ice_fishing.html` | `comp-mo2lkyoi` | 624 | 573 |
 | Press names | `baxstar_press_strip.html` | `comp-moavg92f` | 205 | 178 |
 
 The ice houses banner is built from native Wix parts. Its look: site title font (Bebas Neue) for the heading and house names, Barlow for labels and buttons, gold `#C9A84C`, button red `#C1272D`, fade from `#08080A` to `#3D0A0E`. The slant lives in each button's own style (`transform: skewX(-12deg)` on the button, `skewX(12deg)` on its label), so no site-wide code is involved.
 
-The questions have a second copy: `faq_homepage_schema.json` is the same 5 questions as FAQ structured data in the homepage's own SEO tags (Wix Item SEO Tags API, `STATIC_PAGE/o1q56`, a 13th tag after the 12 that were there). Change a question or answer in both places. In spring, when `baxstar_faq_light_summer.html` goes back in the box, take that tag out or swap its questions too. The API replaces the whole tag list, so send every existing tag back with it, and do it with the Wix editor closed.
+The questions have a second copy: `faq_homepage_schema.json` is the same 6 questions as FAQ structured data in the homepage's own SEO tags (Wix Item SEO Tags API, `STATIC_PAGE/o1q56`, a 13th tag after the 12 that were there). Change a question or answer in both places. In spring, when `baxstar_faq_light_summer.html` goes back in the box, take that tag out or swap its questions too. The API replaces the whole tag list, so send every existing tag back with it, and do it with the Wix editor closed.
+
+Four-wheelers and 4x4 (Brady, Dec 23: "Remove all four-wheeler language from all other questions because this shit will scare people away. And nobody has a four-wheeler."): four-wheelers come up in one place on the site, the homepage question about ice thickness, and it says Baxstar brings it. The renter's own 4x4 vehicle is mentioned on the rental pages and `/icefishing` only, as "Bring a 4x4 vehicle for the drive out". Never "required" or "preferred".
 
 ## 6. Ice fishing page, phones (December 23, 2026)
 
