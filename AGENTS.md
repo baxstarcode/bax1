@@ -37,7 +37,7 @@ Nothing seasonal gets thrown away. Each season keeps its own file.
 | Homepage FAQ | `baxstar_faq_light_ice_fishing.html` | `baxstar_faq_light_summer.html` |
 | Final booking card | `baxstar_CTA_ice_fishing.html` | `baxstar_CTA.html` |
 
-## 5. Homepage map (live and checked December 22, 2026; What's included and Summer prices December 23)
+## 5. Homepage map (live and checked December 22, 2026; What's included, Summer prices and Questions December 23)
 
 Each file below matched the live Wix box by SHA-256 on that date. The Wix box is the component id in the page.
 
@@ -51,11 +51,13 @@ Each file below matched the live Wix box by SHA-256 on that date. The Wix box is
 | What's included | `baxstar_whats_included.html` | `comp-mod8wiuu` | 1964 | 1140 |
 | Ice houses banner | native Wix, no file | `comp-mxy4106l` | 452 | 733 |
 | Summer prices | `baxstar_pricing.html` | `comp-mo2lghym` | 1800 | 1671 |
-| Questions | `baxstar_faq_light_summer.html` | `comp-mptgd1wp` | 992 | 981 |
+| Questions | `baxstar_faq_light_ice_fishing.html` | `comp-mptgd1wp` | 1117 | 1107 |
 | Final booking card | `baxstar_CTA_ice_fishing.html` | `comp-mo2lkyoi` | 624 | 573 |
 | Press names | `baxstar_press_strip.html` | `comp-moavg92f` | 205 | 178 |
 
 The ice houses banner is built from native Wix parts. Its look: site title font (Bebas Neue) for the heading and house names, Barlow for labels and buttons, gold `#C9A84C`, button red `#C1272D`, fade from `#08080A` to `#3D0A0E`. The slant lives in each button's own style (`transform: skewX(-12deg)` on the button, `skewX(12deg)` on its label), so no site-wide code is involved.
+
+The questions have a second copy: `faq_homepage_schema.json` is the same 5 questions as FAQ structured data in the homepage's own SEO tags (Wix Item SEO Tags API, `STATIC_PAGE/o1q56`, a 13th tag after the 12 that were there). Change a question or answer in both places. In spring, when `baxstar_faq_light_summer.html` goes back in the box, take that tag out or swap its questions too. The API replaces the whole tag list, so send every existing tag back with it, and do it with the Wix editor closed.
 
 ## 6. Ice fishing page, phones (December 23, 2026)
 
@@ -75,4 +77,6 @@ Brady, Dec 23: "Match both pages". `/ice-castle-rentals` (page `l0n8q`) and `/ic
 - Phone-only carousels: six on the Ice Castle page (17', 21'-24', then one per house), two on the day house page. The galleries and the models slideshow that desktop uses are hidden on phones, not deleted.
 - Text styles live in `wix-custom-code/wix_ice_two_pages_phone.html` (Wix Custom Code "Ice Castle and day house pages (phones only)", id `ff5d4a61-a6e2-4b02-a483-108ee90975e1`, Head). A change there goes live at once, with no publish.
 - On the live site the text part itself carries both the `comp-` id and the `wixui-rich-text` class. In the editor the class is on a child. Write selectors as `#comp-xxxx p`, never `#comp-xxxx .wixui-rich-text p`, or a rule works in the editor and does nothing live.
+- Each house size on `/ice-castle-rentals` shows its name first, then its photo, then its own price list, which starts with "17' house prices" or "21' house prices" (Dec 23). Brady caught the 21-foot photo sitting right under the 17-foot prices. Never let one house's photo follow another house's price without its own name between them.
+- That order is made in the phone view by giving the heading a negative y (`comp-mivi78vx` -304, `comp-mi14cv2p` -342) and moving the gallery down inside its own column. The column's old background photo is turned off in the Custom Code, or it shows behind the heading.
 - The `:not(#comp-... *)` in the base rules counts as an id. Repeat the page id in a rule that has to beat them.
