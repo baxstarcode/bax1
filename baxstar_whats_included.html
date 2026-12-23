@@ -39,8 +39,11 @@ body {
   background: var(--black);
   color: var(--cream);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
+/* Baxstar frame standard v2: the frame never scrolls on its own, so a swipe
+   that starts inside it always moves the page. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { height: auto; min-height: 0; overflow: hidden; }
 
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
@@ -201,7 +204,7 @@ img { display: block; max-width: 100%; }
               <div class="incl-item__title">Fresh Live Bait & Custom Presentations</div>
               <div class="incl-item__desc">
                 Live minnows,leeches,and/or crawlers provided, based on the what's catching fish.
-                Also equipt with custom-rigged artificials matched to species, depth, and conditions.
+                Also equipped with custom-rigged artificials matched to species, depth, and conditions.
               </div>
             </div>
           </div>
@@ -210,7 +213,7 @@ img { display: block; max-width: 100%; }
             <div>
               <div class="incl-item__title">Fish Cleaning and Packaging</div>
               <div class="incl-item__desc">
-                We promote catch and release, but we are happy to send you home with fresh, cleaned fish when reequested.
+                We promote catch and release, but we are happy to send you home with fresh, cleaned fish when requested.
               </div>
             </div>
           </div>
@@ -254,5 +257,40 @@ img { display: block; max-width: 100%; }
   reveals.forEach(el => observer.observe(el));
 </script>
 
+<!-- BAXSTAR FRAME STANDARD v2 (2026-12-22)
+     1. The frame never scrolls on its own (overflow hidden on html and body), so
+        a swipe that starts inside it always moves the page.
+     2. It reports the height of its CONTENT, not of the window, so the frame can
+        shrink as well as grow.
+     3. It stays quiet while Wix has it laid out at almost no width. A height
+        measured then is thousands of px too tall. -->
+<script>
+(function(){
+  if (window.parent === window) return;
+  var lastH = 0;
+  function report(){
+    if (window.innerWidth < 200) return;
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if (h < 50 || Math.abs(h - lastH) < 1) return;
+    lastH = h;
+    try { window.parent.postMessage({ type: 'setHeight', height: h }, '*'); } catch(e){}
+  }
+  window.__baxstarReport = report;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', report);
+  else report();
+  window.addEventListener('load', report);
+  window.addEventListener('resize', report);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(report);
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(report).observe(document.documentElement); } catch(e){}
+  }
+  document.addEventListener('transitionend', report, true);
+  var ticks = 0;
+  var early = setInterval(function(){
+    report();
+    if (++ticks >= 30) { clearInterval(early); setInterval(report, 1500); }
+  }, 200);
+})();
+</script>
 </body>
 </html>

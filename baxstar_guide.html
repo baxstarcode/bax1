@@ -58,8 +58,7 @@ html { scroll-behavior: smooth; }
 html, body {
   width: 100%;
   height: auto;
-  overflow-x: hidden;
-  overflow-y: visible;
+  overflow: hidden; /* frame standard v2: never scrolls on its own */
   background: var(--black);
 }
 
@@ -388,49 +387,38 @@ img { display: block; max-width: 100%; }
 }());
 </script>
 
-<!-- IFRAME HEIGHT REPORTER — multi-signal (Wix Custom Embed auto-resize)
-     PATCH 2: report() now uses Math.ceil() so sub-pixel content height rounds
-     UP (never under-reports → no stale-tall gap below). Threshold dropped
-     2 → 1 so any height change (including shrinks from reveal/hover) reaches
-     Wix instead of being ignored. Added 5th source (getBoundingClientRect)
-     for browsers that disagree on scrollHeight. -->
+<!-- BAXSTAR FRAME STANDARD v2 (2026-12-22)
+     1. The frame never scrolls on its own (overflow hidden on html and body), so
+        a swipe that starts inside it always moves the page.
+     2. It reports the height of its CONTENT, not of the window, so the frame can
+        shrink as well as grow.
+     3. It stays quiet while Wix has it laid out at almost no width. A height
+        measured then is thousands of px too tall. -->
 <script>
 (function(){
   if (window.parent === window) return;
   var lastH = 0;
   function report(){
-    var h = Math.ceil(Math.max(
-      document.documentElement.scrollHeight,
-      document.body ? document.body.scrollHeight : 0,
-      document.documentElement.offsetHeight,
-      document.body ? document.body.offsetHeight : 0,
-      document.documentElement.getBoundingClientRect().height
-    ));
-    if (h && Math.abs(h - lastH) >= 1) {
-      lastH = h;
-      try { window.parent.postMessage({ type: 'setHeight', height: h }, '*'); } catch(e){}
-      try { window.parent.postMessage({ type: 'embed-size', height: h }, '*'); } catch(e){}
-      try { window.parent.postMessage('height:' + h, '*'); } catch(e){}
-    }
+    if (window.innerWidth < 200) return;
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if (h < 50 || Math.abs(h - lastH) < 1) return;
+    lastH = h;
+    try { window.parent.postMessage({ type: 'setHeight', height: h }, '*'); } catch(e){}
   }
+  window.__baxstarReport = report;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', report);
   else report();
   window.addEventListener('load', report);
   window.addEventListener('resize', report);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(report);
   if (window.ResizeObserver) {
-    try { var ro = new ResizeObserver(report); ro.observe(document.documentElement); if (document.body) ro.observe(document.body); } catch(e){}
+    try { new ResizeObserver(report).observe(document.documentElement); } catch(e){}
   }
-  if (window.MutationObserver && document.body) {
-    try { new MutationObserver(report).observe(document.body, { subtree:true, childList:true, attributes:true, attributeFilter:['class','style'] }); } catch(e){}
-  }
-  document.addEventListener('transitionend', function(e){
-    if (e.target && e.target.classList && e.target.classList.contains('reveal')) report();
-  }, true);
+  document.addEventListener('transitionend', report, true);
   var ticks = 0;
   var early = setInterval(function(){
-    report(); ticks++;
-    if (ticks >= 30) { clearInterval(early); setInterval(report, 1500); }
+    report();
+    if (++ticks >= 30) { clearInterval(early); setInterval(report, 1500); }
   }, 200);
 })();
 </script>

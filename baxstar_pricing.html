@@ -55,17 +55,18 @@
    IFRAME AUTO-FIT BASELINE
    - html and body never grow taller than their content
    - no internal scrollbars on body — parent page scrolls
-   - overflow-x:hidden only (overflow-y stays visible)
+   - overflow:hidden on html and body (frame standard v2)
    - removed `overscroll-behavior: none` from body — was
      trapping scroll inside the iframe in Wix
 ───────────────────────────────────────────────────────── */
 html { -webkit-text-size-adjust: 100%; }
+/* Frame standard v2: the frame never scrolls on its own, so a swipe that
+   starts inside it always moves the page. */
 html, body {
   width: 100%;
   height: auto;
   min-height: 0;
-  overflow-x: hidden;
-  overflow-y: visible;
+  overflow: hidden;
 }
 body {
   background: var(--black);
@@ -182,6 +183,16 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
   letter-spacing: 0.32em; text-transform: uppercase;
   color: var(--red-bright); margin-bottom: 20px;
 }
+/* SEASON LABEL. The biggest type in the section, so nobody on the ice side of
+   the page mistakes these for winter prices (Brady, 2026-12-22). */
+.pmin-season {
+  display: block;
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(84px, 11.5vw, 148px);
+  line-height: 0.88; letter-spacing: 0.014em; text-transform: uppercase;
+  color: var(--gold); margin: 0 0 14px;
+}
+.pmin-season span { display: inline-block; }
 .pmin-eyebrow::before, .pmin-eyebrow::after {
   content: ''; width: 24px; height: 1px; background: var(--red);
 }
@@ -846,7 +857,8 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
   <div class="pricing-min__inner">
 
     <header class="pmin-header reveal">
-      <p class="pmin-eyebrow">2026 Season — Detroit Lakes, MN</p>
+      <p class="pmin-season"><span>Summer</span> <span>Prices</span></p>
+      <p class="pmin-eyebrow">2026 season, Detroit Lakes, MN</p>
       <h2 class="pmin-headline" id="pmin-h2">
         <span class="pmin-italic">Your water. Your day.</span>
         Reserved.
@@ -875,7 +887,7 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
           <span class="pmin-row__sub">Half-day on the water — perfect for an early bite or evening run.</span>
         </span>
         <span class="pmin-row__price">
-          <span class="pmin-row__from">From</span>
+          <span class="pmin-row__from">Summer from</span>
           <span class="pmin-row__amount">$425</span>
         </span>
         <span class="pmin-row__arrow" aria-hidden="true">
@@ -891,7 +903,7 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
         </span>
         <span class="pmin-row__price">
           <span class="pmin-popular" aria-hidden="true">Most Booked</span>
-          <span class="pmin-row__from">From</span>
+          <span class="pmin-row__from">Summer from</span>
           <span class="pmin-row__amount">$550</span>
         </span>
         <span class="pmin-row__arrow" aria-hidden="true">
@@ -906,7 +918,7 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
           <span class="pmin-row__sub">Built for serious anglers — patterns, structure, and multiple species in one trip.</span>
         </span>
         <span class="pmin-row__price">
-          <span class="pmin-row__from">From</span>
+          <span class="pmin-row__from">Summer from</span>
           <span class="pmin-row__amount">$675</span>
         </span>
         <span class="pmin-row__arrow" aria-hidden="true">
@@ -921,7 +933,7 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
           <span class="pmin-row__sub">Not for the meek — 1pm start time recommended.</span>
         </span>
         <span class="pmin-row__price">
-          <span class="pmin-row__from">From</span>
+          <span class="pmin-row__from">Summer from</span>
           <span class="pmin-row__amount">$900</span>
         </span>
         <span class="pmin-row__arrow" aria-hidden="true">
@@ -940,7 +952,7 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
           </span>
         </span>
         <span class="pmin-row__price">
-          <span class="pmin-row__from">From</span>
+          <span class="pmin-row__from">Summer from</span>
           <span class="pmin-row__amount">$385</span>
         </span>
         <span class="pmin-row__arrow" aria-hidden="true">
@@ -965,7 +977,7 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
           <span class="pmin-trust__label">Book Online</span>
         </div>
       </div>
-      <a href="https://fareharbor.com/embeds/book/baxstarfishing/items/?flow=576827&back=https://www.baxstarfishing.com/&g4=yes" target="_top"
+      <a href="https://fareharbor.com/embeds/book/baxstarfishing/?full-items=yes&back=https://www.baxstarfishing.com/&flow=576827" target="_top"
          class="bx-btn bx-btn--primary" aria-label="Check live availability on FareHarbor">
         <span>Check Availability</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -1408,100 +1420,42 @@ button { font:inherit; background:none; border:none; color:inherit; cursor:point
     reveals.forEach(function(el){ io.observe(el); });
   })();
 
-  /* ═══════════════════════════════════════════════════════════
-     IFRAME AUTO-FIT REPORTER — bulletproofed
-     Sends body's true height to the Wix parent often enough
-     that the iframe always sizes to fit. Uses ALL signals:
-       • initial paint
-       • DOMContentLoaded + load
-       • document.fonts ready (font-driven reflows)
-       • image/video load (height-changing media)
-       • ResizeObserver on html + body
-       • MutationObserver on the section (modal class flips,
-         reveal-class flips, dynamic day-pill rendering)
-       • transitionend on .reveal items (final settled height)
-       • aggressive 200ms ticks for the first 6 seconds, then
-         relaxed 1500ms ticks forever
-     Posts in 3 message formats so any Wix listener picks it up.
-  ═══════════════════════════════════════════════════════════ */
-  (function initHeightReporter(){
-    if (window.parent === window) return;
+})();
+</script>
 
-    var lastH = 0;
-
-    function measure() {
-      var docH = document.documentElement;
-      var bodyH = document.body;
-      return Math.max(
-        docH.scrollHeight, docH.offsetHeight, docH.clientHeight,
-        bodyH ? bodyH.scrollHeight : 0,
-        bodyH ? bodyH.offsetHeight : 0,
-        bodyH ? bodyH.clientHeight : 0
-      );
-    }
-
-    function report(){
-      var h = measure();
-      if (h && Math.abs(h - lastH) >= 2) {
-        lastH = h;
-        try { window.parent.postMessage({ type: 'setHeight', height: h }, '*'); } catch (e) {}
-        try { window.parent.postMessage({ type: 'embed-size', height: h }, '*'); } catch (e) {}
-        try { window.parent.postMessage('height:' + h, '*'); } catch (e) {}
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', report);
-    } else {
-      report();
-    }
-    window.addEventListener('load', report);
-    window.addEventListener('resize', report);
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(report).catch(function(){});
-    }
-
-    document.querySelectorAll('img, video').forEach(function(el){
-      el.addEventListener('load', report);
-    });
-
-    if (window.ResizeObserver) {
-      try { new ResizeObserver(report).observe(document.body); } catch (e) {}
-      try { new ResizeObserver(report).observe(document.documentElement); } catch (e) {}
-    }
-
-    if (window.MutationObserver) {
-      try {
-        var mo = new MutationObserver(function(){ report(); });
-        mo.observe(document.body, {
-          childList: true,
-          subtree: true,
-          attributes: true,
-          attributeFilter: ['class', 'style']
-        });
-      } catch (e) {}
-    }
-
-    document.addEventListener('transitionend', function(e){
-      if (e.target && e.target.classList && e.target.classList.contains('reveal')) {
-        report();
-      }
-    }, true);
-
-    var fastTicks = 0;
-    var fastInterval = setInterval(function(){
-      report();
-      if (++fastTicks > 30) {
-        clearInterval(fastInterval);
-        setInterval(report, 1500);
-      }
-    }, 200);
-
-    setTimeout(report, 2000);
-    setTimeout(report, 4000);
-  })();
-
+<!-- BAXSTAR FRAME STANDARD v2 (2026-12-22)
+     1. The frame never scrolls on its own (overflow hidden on html and body), so
+        a swipe that starts inside it always moves the page.
+     2. It reports the height of its CONTENT, not of the window, so the frame can
+        shrink as well as grow.
+     3. It stays quiet while Wix has it laid out at almost no width. A height
+        measured then is thousands of px too tall. -->
+<script>
+(function(){
+  if (window.parent === window) return;
+  var lastH = 0;
+  function report(){
+    if (window.innerWidth < 200) return;
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if (h < 50 || Math.abs(h - lastH) < 1) return;
+    lastH = h;
+    try { window.parent.postMessage({ type: 'setHeight', height: h }, '*'); } catch(e){}
+  }
+  window.__baxstarReport = report;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', report);
+  else report();
+  window.addEventListener('load', report);
+  window.addEventListener('resize', report);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(report);
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(report).observe(document.documentElement); } catch(e){}
+  }
+  document.addEventListener('transitionend', report, true);
+  var ticks = 0;
+  var early = setInterval(function(){
+    report();
+    if (++ticks >= 30) { clearInterval(early); setInterval(report, 1500); }
+  }, 200);
 })();
 </script>
 

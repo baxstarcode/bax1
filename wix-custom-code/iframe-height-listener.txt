@@ -1,0 +1,143 @@
+<script>
+(function () {
+  'use strict';
+  var heightMap = new WeakMap();
+  function findIframeForSource(sourceWindow) {
+    var frames = document.querySelectorAll('iframe');
+    for (var i = 0; i < frames.length; i++) {
+      try { if (frames[i].contentWindow === sourceWindow) return frames[i]; } catch (e) {}
+    }
+    return null;
+  }
+  function setSize(el, h) {
+    if (!el || !h) return;
+    el.style.height = h + 'px';
+    el.style.minHeight = h + 'px';
+    el.style.maxHeight = 'none';
+  }
+  function findWrappingSection(iframe) {
+    var node = iframe.parentElement;
+    var hops = 0;
+    while (node && hops < 10) {
+      var tag = (node.tagName || '').toLowerCase();
+      var id  = (node.id || '').toUpperCase();
+      var mesh = (node.getAttribute && node.getAttribute('data-mesh-id') || '').toUpperCase();
+      var role = (node.getAttribute && node.getAttribute('role') || '').toLowerCase();
+      if (tag === 'body' || tag === 'html') return null;
+      if (tag === 'header' || tag === 'nav' || tag === 'main') return null;
+      if (role === 'navigation' || role === 'banner') return null;
+      if (id.indexOf('HEADER') !== -1 || id.indexOf('MENU') !== -1 || id.indexOf('NAV') !== -1) return null;
+      if (mesh.indexOf('HEADER') !== -1 || mesh.indexOf('MENU') !== -1 || mesh.indexOf('NAV') !== -1) return null;
+      if (tag === 'section') return node;
+      if (mesh && (mesh.indexOf('SECTION') !== -1 || mesh.indexOf('INLINECONTENT') !== -1)) return node;
+      node = node.parentElement;
+      hops++;
+    }
+    return null;
+  }
+  function resizeIframeAndAncestors(iframe, h) {
+    if (!iframe || !h) return;
+    setSize(iframe, h);
+    var node = iframe.parentElement;
+    var hops = 0;
+    var section = null;
+    while (node && hops < 6) {
+      var tag = (node.tagName || '').toLowerCase();
+      if (tag === 'body' || tag === 'html' || tag === 'main' || tag === 'header' || tag === 'nav') break;
+      var role = (node.getAttribute && node.getAttribute('role') || '').toLowerCase();
+      if (role === 'navigation' || role === 'banner') break;
+      if (tag === 'section') { section = node; }
+      if (tag !== 'section') { setSize(node, h); }
+      if (section) break;
+      node = node.parentElement;
+      hops++;
+    }
+    var wrappingSection = section || findWrappingSection(iframe);
+    if (wrappingSection) setSize(wrappingSection, h);
+  }
+  function applyHeight(iframe, h) {
+    var lastH = heightMap.get(iframe) || 0;
+    if (Math.abs(h - lastH) < 4) return;
+    heightMap.set(iframe, h);
+    resizeIframeAndAncestors(iframe, h);
+  }
+  /* EVERY EMBED WAITS UNTIL IT HAS A REAL WIDTH (rev 25, 2026-12-22).
+     Wix can lay a frame out at zero width for a moment. The embed measures
+     itself then, reports a height thousands of px too tall (rates 4263, FAQ
+     2547, bio 3695), and once that is applied scrollHeight echoes the empty
+     space forever. That was the black gap under sections on phones and desktop.
+     Rev 24 cured this for the home video only; this covers all of them.
+     First size at a given width: wait 250 ms after the last report.
+     After that (an FAQ answer opening, a card growing): follow at once. */
+  var SETTLE = 250, STALE = 5000;
+  var states = new WeakMap();
+  function stateFor(iframe) {
+    var s = states.get(iframe);
+    if (s) return s;
+    s = { h: 0, timer: 0, width: iframe.clientWidth, reported: 0, settled: 0, changed: 0 };
+    states.set(iframe, s);
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () {
+        var w = iframe.clientWidth;
+        if (w === s.width) return;
+        s.width = w;
+        s.changed = Date.now();
+        // What we hold was measured at the old width, so do not use it yet.
+        // The embed reports again as soon as its height differs. If it stays
+        // quiet this long, the height is the same at both widths: use it.
+        if (w && s.h && s.reported !== w) schedule(iframe, s, STALE);
+      }).observe(iframe);
+    }
+    return s;
+  }
+  function schedule(iframe, s, ms) {
+    clearTimeout(s.timer);
+    s.timer = setTimeout(function () {
+      var w = iframe.clientWidth;
+      if (!iframe.isConnected || !w) return;
+      s.width = w;
+      s.settled = w;
+      applyHeight(iframe, s.h);
+    }, ms);
+  }
+  function receive(iframe, h) {
+    var s = stateFor(iframe);
+    var w = iframe.clientWidth;
+    s.h = h;
+    s.reported = w;
+    if (w && s.settled === w && Date.now() - s.changed > 300) {
+      clearTimeout(s.timer);
+      applyHeight(iframe, h);
+      return;
+    }
+    schedule(iframe, s, SETTLE);
+  }
+  window.addEventListener('message', function (e) {
+    var data = e.data;
+    var h = 0;
+    if (typeof data === 'string') {
+      var m = data.match(/^height:(\d+)/);
+      if (m) h = parseInt(m[1], 10);
+    } else if (data && typeof data === 'object') {
+      if (data.type === 'setHeight' || data.type === 'embed-size' || data.type === 'embedSize') {
+        h = parseInt(data.height, 10);
+      }
+    }
+    if (!h || h < 50 || h > 20000) return;
+    var iframe = findIframeForSource(e.source);
+    if (!iframe) return;
+    receive(iframe, h);
+  }, false);
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      var frames = document.querySelectorAll('iframe');
+      frames.forEach(function (f) {
+        var h = heightMap.get(f);
+        if (h) resizeIframeAndAncestors(f, h);
+      });
+    }, 150);
+  });
+})();
+</script>
