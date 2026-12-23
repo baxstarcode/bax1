@@ -66,3 +66,13 @@ The ice houses banner is built from native Wix parts. Its look: site title font 
 - The slanted red buttons are a phone-only style on the same buttons. Desktop buttons are unchanged.
 - Text spacing can't be set for phones alone in the Wix editor, so it lives in `wix-custom-code/wix_ice_phone_spacing.html` (Wix Custom Code "Ice Fishing phone spacing (phones only)", Head). It does not show in the editor or in preview. A change there goes live at once, with no publish.
 - The two header buttons (Fishing Report, Book Now) are phone-only parts of the site header, 96 x 28, same text size.
+
+### The two ice rental pages, phones (December 23, 2026)
+
+Brady, Dec 23: "Match both pages". `/ice-castle-rentals` (page `l0n8q`) and `/icefishing/ice-house-rentals` (page `xke2t`) are native Wix and got the same phone look. Desktop does not share any of it.
+
+- The opening video sits clear on top at 210 px and the text is below it on a black panel (phone-only part). The big logo and the see-through box over the video are hidden on phones.
+- Phone-only carousels: six on the Ice Castle page (17', 21'-24', then one per house), two on the day house page. The galleries and the models slideshow that desktop uses are hidden on phones, not deleted.
+- Text styles live in `wix-custom-code/wix_ice_two_pages_phone.html` (Wix Custom Code "Ice Castle and day house pages (phones only)", id `ff5d4a61-a6e2-4b02-a483-108ee90975e1`, Head). A change there goes live at once, with no publish.
+- On the live site the text part itself carries both the `comp-` id and the `wixui-rich-text` class. In the editor the class is on a child. Write selectors as `#comp-xxxx p`, never `#comp-xxxx .wixui-rich-text p`, or a rule works in the editor and does nothing live.
+- The `:not(#comp-... *)` in the base rules counts as an id. Repeat the page id in a rule that has to beat them.
