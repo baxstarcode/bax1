@@ -1,0 +1,43 @@
+<script>
+/* Baxstar: Blue Diamond summary sentence swap.
+   Owner wording, Dec 13 2026 (Site / HTML - Domain Authority doc).
+   Overlay only: the Wix editor text box on the Blue Diamond page still holds
+   the old sentence. Delete this Custom Code entry once that text box is edited. */
+(function () {
+  var PATH = '/17-ice-castle-luxury-rv-edition-rental';
+  var OLD = 'The holes patterns allow you to LiveScope 3 lines at once!';
+  var NEW = 'Blue Diamond has 8 pre-drilled fishing holes.';
+  function onPage() {
+    return location.pathname.replace(/\/+$/, '') === PATH;
+  }
+  function fix() {
+    if (!onPage()) return;
+    var boxes = document.querySelectorAll('[data-testid="richTextElement"]');
+    for (var i = 0; i < boxes.length; i++) {
+      if (boxes[i].textContent.indexOf(OLD) === -1) continue;
+      var walker = document.createTreeWalker(boxes[i], NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue.indexOf(OLD) !== -1) {
+          node.nodeValue = node.nodeValue.replace(OLD, NEW);
+        }
+      }
+    }
+  }
+  function safeFix() {
+    try { fix(); } catch (e) {}
+  }
+  document.addEventListener('DOMContentLoaded', safeFix);
+  window.addEventListener('load', safeFix);
+  safeFix();
+  try {
+    if (window.MutationObserver && document.documentElement) {
+      new MutationObserver(safeFix).observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        characterData: true
+      });
+    }
+  } catch (e) {}
+})();
+</script>
