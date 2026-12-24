@@ -27,6 +27,7 @@ jobs:
           CANON_PHONE   = "2183256857"   # Baxstar Fishing (Quo)
           PONTOON_PHONE = "2183259846"   # Baxstar Outdoors
           FH_ITEM       = "309836"
+          FH_ITEM_FAMILY = "782848"     # Family Trip on the ice, Dec 26 2026 to Jan 3 2027
           FH_FLOW       = "576827"
 
           fails, warns = [], []
@@ -107,7 +108,7 @@ jobs:
                                            f'Default CTA is 218-325-6857.')
 
                   for m in FH_ITEM_RE.finditer(line):
-                      if m.group(1) != FH_ITEM:
+                      if m.group(1) not in (FH_ITEM, FH_ITEM_FAMILY):
                           add(fails, f, i, f'FareHarbor item {m.group(1)} is not the canonical '
                                            f'item {FH_ITEM}.')
                   for m in FH_FLOW_RE.finditer(line):

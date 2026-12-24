@@ -44,7 +44,7 @@ Each file below matched the live Wix box by SHA-256 on that date. The Wix box is
 | Section | File | Wix box | Phone height | Desktop height |
 |---|---|---|---|---|
 | Hero | `baxstar_hero_video_banner_ice_fishing.html` | `comp-mno6n7q1` | 582 | 780 |
-| Experiences and ice photos | `baxstar_experiences.html` | `comp-mp27hkzs` | 3523 | 2016 |
+| Family Trip, experiences and ice photos | `baxstar_experiences.html` | `comp-mp27hkzs` | 4464 | 2874 |
 | Your guide | `baxstar_guide.html` | `comp-mp27mao7` | 2043 | 1253 |
 | The boat | `baxstar_boat_embed.html` | `comp-mrg4br7y` | 398 | 673 |
 | Reviews | `baxstar_testimonials.html` | `comp-mo5ho1dp` | 1684 | 1112 |
@@ -54,6 +54,8 @@ Each file below matched the live Wix box by SHA-256 on that date. The Wix box is
 | Questions | `baxstar_faq_light_ice_fishing.html` | `comp-mptgd1wp` | 1231 | 1196 |
 | Final booking card | `baxstar_CTA_ice_fishing.html` | `comp-mo2lkyoi` | 624 | 573 |
 | Press names | `baxstar_press_strip.html` | `comp-moavg92f` | 205 | 178 |
+
+Family Trip (December 24, 2026): the feature sits at the top of the experiences box, right under the hero, between `<!-- FAMILY TRIP START -->` and `<!-- FAMILY TRIP END -->` (its styles are between `FAMILY TRIP STYLES START` and `END`). The same block is a page section of its own on `/icefishing` (`baxstar_family_trip.html`, Wix box `comp-my1cm2rl4`, page `xhyqm`, right under the hero, 919 on phones, 786 on desktop). Change both together. The name is exactly "Family Trip" (Brady, Dec 24: "okay,  so this is going to be called Family Trip"). The last date is January 3, 2027: after that, take the block out of the experiences box and hide the `/icefishing` section. The two sunset pictures are illustrations made from his photo (`images/family-trip/`), so never caption them as a real trip.
 
 The ice houses banner is built from native Wix parts. Its look: site title font (Bebas Neue) for the heading and house names, Barlow for labels and buttons, gold `#C9A84C`, button red `#C1272D`, fade from `#08080A` to `#3D0A0E`. The slant lives in each button's own style (`transform: skewX(-12deg)` on the button, `skewX(12deg)` on its label), so no site-wide code is involved.
 
