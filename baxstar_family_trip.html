@@ -28,7 +28,7 @@ body { background: #08080a; -webkit-font-smoothing: antialiased; }
   background: linear-gradient(180deg, rgba(8,8,10,0.15) 0%, rgba(8,8,10,0) 45%, rgba(8,8,10,0) 76%, #08080a 100%); }
 .fam__in { position: relative; z-index: 2; padding: 40px 20px 44px; text-align: center; }
 .fam__tag { display: flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
-  font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #e0bd62; }
+  font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a84c; }
 .fam__tag::before, .fam__tag::after { content: ''; width: 18px; height: 1px; background: #c9a84c; }
 .fam__title { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 76px; line-height: 0.92; letter-spacing: 0.01em;
   text-transform: uppercase; color: #fff; white-space: nowrap; margin-top: 12px; text-shadow: 0 2px 18px rgba(0,0,0,0.5); }
@@ -52,7 +52,7 @@ body { background: #08080a; -webkit-font-smoothing: antialiased; }
 .fam__times li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 11px 14px;
   background: rgba(240,236,228,0.05); border-left: 3px solid #c1272d; }
 .fam__times b { font-weight: 700; font-size: 15px; color: #fff; white-space: nowrap; }
-.fam__times span { font-size: 14px; color: #e0bd62; white-space: nowrap; }
+.fam__times span { font-size: 14px; color: #c9a84c; white-space: nowrap; }
 .fam__btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 17px 26px;
   background: #c1272d; color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
   transform: skewX(-12deg); transition: background 0.3s, box-shadow 0.3s; box-shadow: 0 8px 28px rgba(193,39,45,0.45); }
@@ -75,7 +75,7 @@ body { background: #08080a; -webkit-font-smoothing: antialiased; }
   .fam__line { font-size: 27px; margin-top: 14px; }
   .fam__body { font-size: 18px; margin-top: 20px; max-width: 470px; }
   .fam__gap { display: none; }
-  .fam__incl { margin-top: 24px; }
+  .fam__incl { margin-top: 24px; grid-template-columns: auto auto auto; }
   .fam__incl li { display: flex; align-items: center; gap: 12px; font-size: 15px; padding: 15px 10px 15px 16px; }
   .fam__incl li:first-child { padding-left: 0; }
   .fam__incl svg { margin: 0; width: 28px; height: 28px; flex: none; }
@@ -101,7 +101,7 @@ body { background: #08080a; -webkit-font-smoothing: antialiased; }
       <h2 class="fam__title" id="fam-title">Family <span>Trip</span></h2>
       <p class="fam__line"><span>Long enough for the sunset bite.</span><span>Short enough that nobody cries.</span></p>
       <div class="fam__gap" aria-hidden="true"></div>
-      <p class="fam__body"><span>A private 2.5 hours in a heated</span> <span>ice house, with your guide.</span></p>
+      <p class="fam__body"><span>A private 2.5 hours in a heated</span> <span>house, guide and gear included.</span></p>
       <ul class="fam__incl" aria-label="Included">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3.5-5 9-6 13-2.5L21 6v12l-5-3.5C12 18 6.500 17 3 12z"/><path d="M8 11.500h.01"/></svg>All live bait</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg>Underwater cameras</li>

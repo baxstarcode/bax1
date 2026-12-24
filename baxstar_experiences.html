@@ -325,8 +325,117 @@ html:not(.exp-touch) .exp-card:hover .exp-card__arrow,
   }
 }
 </script>
+<!-- FAMILY TRIP STYLES START: the same block sits at the top of baxstar_experiences.html -->
+<style>
+/* Family Trip feature (Dec 24 2026). Phone first. The sunset art is an
+   illustration, so it never gets a caption that calls it a real trip. */
+.fam { position: relative; overflow: hidden; background: #08080a; color: #e8e6e0; font-family: 'Barlow', sans-serif; }
+.fam *, .fam *::before, .fam *::after { box-sizing: border-box; }
+.fam a { text-decoration: none; }
+.fam__art { position: absolute; top: 0; left: 0; right: 0; aspect-ratio: 2 / 3; max-height: 560px;
+  background: url('https://static.wixstatic.com/media/a30e59_f9a8079797144779a4a0377730b4c7ee~mv2.jpg/v1/fill/w_800,h_1200,al_c,q_82,enc_auto/family-trip-sunset-phone.jpg') center bottom / cover no-repeat; }
+.fam__art::after { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8,8,10,0.15) 0%, rgba(8,8,10,0) 45%, rgba(8,8,10,0) 76%, #08080a 100%); }
+.fam__in { position: relative; z-index: 2; padding: 40px 20px 44px; text-align: center; }
+.fam__tag { display: flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
+  font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a84c; }
+.fam__tag::before, .fam__tag::after { content: ''; width: 18px; height: 1px; background: #c9a84c; }
+.fam__title { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 76px; line-height: 0.92; letter-spacing: 0.01em;
+  text-transform: uppercase; color: #fff; white-space: nowrap; margin-top: 12px; text-shadow: 0 2px 18px rgba(0,0,0,0.5); }
+.fam__title span { color: #e63946; }
+.fam__line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 20px; line-height: 1.3; color: #f0ece4;
+  margin-top: 10px; text-shadow: 0 1px 10px rgba(0,0,0,0.7); }
+.fam__line span { display: block; }
+.fam__body { font-weight: 400; font-size: 16px; line-height: 1.5; color: #e8e6e0; }
+.fam__body span { display: inline-block; }
+.fam__gap { height: 214px; }
+.fam__incl { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 20px;
+  border-top: 1px solid rgba(201,168,76,0.35); border-bottom: 1px solid rgba(201,168,76,0.35); }
+.fam__incl li { padding: 14px 4px 13px; font-weight: 600; font-size: 13px; line-height: 1.25; color: #fff; }
+.fam__incl li + li { border-left: 1px solid rgba(240,236,228,0.12); }
+.fam__incl svg { display: block; margin: 0 auto 8px; width: 26px; height: 26px; fill: none; stroke: #c9a84c; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.fam__price { margin-top: 20px; }
+.fam__num { font-family: 'Bebas Neue', sans-serif; font-size: 60px; line-height: 0.9; color: #fff; }
+.fam__for { font-weight: 600; font-size: 16px; color: #fff; margin-top: 4px; }
+.fam__more { font-size: 14px; line-height: 1.45; color: #c8c5bd; margin-top: 2px; }
+.fam__times { list-style: none; margin-top: 18px; display: grid; gap: 8px; }
+.fam__times li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 11px 14px;
+  background: rgba(240,236,228,0.05); border-left: 3px solid #c1272d; }
+.fam__times b { font-weight: 700; font-size: 15px; color: #fff; white-space: nowrap; }
+.fam__times span { font-size: 14px; color: #c9a84c; white-space: nowrap; }
+.fam__btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 17px 26px;
+  background: #c1272d; color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
+  transform: skewX(-12deg); transition: background 0.3s, box-shadow 0.3s; box-shadow: 0 8px 28px rgba(193,39,45,0.45); }
+.fam__btn > * { display: inline-flex; align-items: center; transform: skewX(12deg); }
+.fam__btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.fam__btn:hover { background: #e63946; box-shadow: 0 12px 34px rgba(193,39,45,0.6); }
+.fam__btn:focus-visible { outline: 2px solid #c9a84c; outline-offset: 4px; }
+
+@media (min-width: 700px) {
+  .fam__art { aspect-ratio: auto; max-height: none; bottom: 0; background-image: url('https://static.wixstatic.com/media/a30e59_f4af0b9534cb48d9888424edf99ea166~mv2.jpg/v1/fill/w_1536,h_1024,al_c,q_82,enc_auto/family-trip-sunset-desktop.jpg'); background-position: 100% 64%; }
+  .fam__art::after { background:
+    linear-gradient(90deg, rgba(8,8,10,0.88) 0%, rgba(8,8,10,0.72) 34%, rgba(8,8,10,0.12) 58%, rgba(8,8,10,0) 100%),
+    linear-gradient(180deg, rgba(8,8,10,0.35) 0%, rgba(8,8,10,0) 22%, rgba(8,8,10,0) 86%, #08080a 100%); }
+  .fam__in { max-width: 1320px; margin: 0 auto; padding: 74px clamp(24px, 4vw, 60px) 78px; text-align: left; }
+  .fam__col { max-width: 560px; }
+  .fam__tag { justify-content: flex-start; font-size: 13px; letter-spacing: 0.24em; }
+  .fam__tag::after { display: none; }
+  .fam__tag::before { width: 28px; }
+  .fam__title { font-size: clamp(110px, 11vw, 160px); line-height: 0.86; margin-top: 16px; }
+  .fam__line { font-size: 27px; margin-top: 14px; }
+  .fam__body { font-size: 18px; margin-top: 20px; max-width: 470px; }
+  .fam__gap { display: none; }
+  .fam__incl { margin-top: 24px; grid-template-columns: auto auto auto; }
+  .fam__incl li { display: flex; align-items: center; gap: 12px; font-size: 15px; padding: 15px 10px 15px 16px; }
+  .fam__incl li:first-child { padding-left: 0; }
+  .fam__incl svg { margin: 0; width: 28px; height: 28px; flex: none; }
+  .fam__buy { display: flex; align-items: center; gap: 28px; margin-top: 24px; }
+  .fam__price { margin-top: 0; flex: none; }
+  .fam__num { font-size: 78px; }
+  .fam__for { font-size: 17px; }
+  .fam__more { font-size: 15px; }
+  .fam__times { margin-top: 0; flex: 1; }
+  .fam__times li { padding: 12px 16px; }
+  .fam__btn { margin-top: 30px; margin-left: 6px; padding: 19px 38px; font-size: 15px; letter-spacing: 0.16em; }
+}
+</style>
+<!-- FAMILY TRIP STYLES END -->
 </head>
 <body>
+<!-- FAMILY TRIP START -->
+<section class="fam" id="family-trip" aria-labelledby="fam-title">
+  <div class="fam__art" aria-hidden="true"></div>
+  <div class="fam__in">
+    <div class="fam__col">
+      <p class="fam__tag">Ice fishing, Dec 26 to Jan 3</p>
+      <h2 class="fam__title" id="fam-title">Family <span>Trip</span></h2>
+      <p class="fam__line"><span>Long enough for the sunset bite.</span><span>Short enough that nobody cries.</span></p>
+      <div class="fam__gap" aria-hidden="true"></div>
+      <p class="fam__body"><span>A private 2.5 hours in a heated</span> <span>house, guide and gear included.</span></p>
+      <ul class="fam__incl" aria-label="Included">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3.5-5 9-6 13-2.5L21 6v12l-5-3.5C12 18 6.500 17 3 12z"/><path d="M8 11.500h.01"/></svg>All live bait</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg>Underwater cameras</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="14" rx="1.5"/><path d="M8 21h8"/><path d="M12 6.5 6 14.500M12 6.500l6 8"/><path d="M9.200 10.300c1.800 1.200 3.800 1.200 5.600 0"/><path d="M7.500 12.600c2.900 2 6.100 2 9 0"/></svg>Live imaging units</li>
+      </ul>
+      <div class="fam__buy">
+        <div class="fam__price">
+          <div class="fam__num">$395</div>
+          <p class="fam__for">for up to 4 people</p>
+          <p class="fam__more">+$50 each extra person, up to 8</p>
+        </div>
+        <ul class="fam__times" aria-label="Start times">
+          <li><b>4:00 to 6:30 PM</b><span>sunset bite</span></li>
+          <li><b>12:30 to 3:00 PM</b><span>for younger kids</span></li>
+        </ul>
+      </div>
+      <a class="fam__btn" data-track="family-trip-home" href="https://fareharbor.com/embeds/book/baxstarfishing/items/782848/?full-items=yes&flow=1582356&back=https://www.baxstarfishing.com/" target="_top" aria-label="Book the Family Trip, see dates">
+        <span>Book the Family Trip</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- FAMILY TRIP END -->
 
 
 <section class="experiences" id="experiences">
