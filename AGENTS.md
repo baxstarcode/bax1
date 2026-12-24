@@ -60,6 +60,7 @@ The ice houses banner is built from native Wix parts. Its look: site title font 
 The questions have a second copy: `faq_homepage_schema.json` is the same 6 questions as FAQ structured data in the homepage's own SEO tags (Wix Item SEO Tags API, `STATIC_PAGE/o1q56`, a 13th tag after the 12 that were there). Change a question or answer in both places. In spring, when `baxstar_faq_light_summer.html` goes back in the box, take that tag out or swap its questions too. The API replaces the whole tag list, so send every existing tag back with it, and do it with the Wix editor closed.
 
 Four-wheelers and 4x4 (Brady, Dec 23: "Remove all four-wheeler language from all other questions because this shit will scare people away. And nobody has a four-wheeler."): four-wheelers come up in one place on the site, the homepage question about ice thickness, and it says Baxstar brings it. The renter's own 4x4 vehicle is mentioned on the rental pages and `/icefishing` only, as "Bring a 4x4 vehicle for the drive out". Never "required" or "preferred".
+- Catch and release (Brady, Dec 23 2026: "It's true, but you can't say that."): mention it only as the guest's choice. Never write that Baxstar promotes it, and never promise a lot of fish to take home. Homepage wording: "Catch, photo, release, or keep a few for dinner. It's up to you." The "On the ice" lines in `baxstar_whats_included.html` are short phrases.
 
 ## 6. Ice fishing page, phones (December 23, 2026)
 
