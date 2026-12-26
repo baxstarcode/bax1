@@ -46,6 +46,12 @@ body { background: #08080a; -webkit-font-smoothing: antialiased; }
 .fam__incl svg { display: block; margin: 0 auto 8px; width: 26px; height: 26px; fill: none; stroke: #c9a84c; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .fam__price { margin-top: 20px; }
 .fam__num { font-family: 'Bebas Neue', sans-serif; font-size: 60px; line-height: 0.9; color: #fff; }
+/* Sale (Dec 26 2026): $350 now, $395 before. To end it, put the plain number back. */
+.fam__sale { display: inline-flex; align-items: center; gap: 12px; vertical-align: top; }
+.fam__was { display: grid; justify-items: center; gap: 5px; font-family: 'Barlow', sans-serif; line-height: 1; }
+.fam__was b { padding: 5px 9px 4px; background: #c1272d; color: #fff; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+.fam__was span { font-weight: 600; font-size: 15px; color: #e8e6e0; white-space: nowrap; }
+.fam__was s { text-decoration: line-through; text-decoration-color: #e63946; text-decoration-thickness: 2px; }
 .fam__for { font-weight: 600; font-size: 16px; color: #fff; margin-top: 4px; }
 .fam__more { font-size: 14px; line-height: 1.45; color: #c8c5bd; margin-top: 2px; }
 .fam__times { list-style: none; margin-top: 18px; display: grid; gap: 8px; }
@@ -82,6 +88,7 @@ body { background: #08080a; -webkit-font-smoothing: antialiased; }
   .fam__buy { display: flex; align-items: center; gap: 28px; margin-top: 24px; }
   .fam__price { margin-top: 0; flex: none; }
   .fam__num { font-size: 78px; }
+  .fam__was { justify-items: start; gap: 8px; }
   .fam__for { font-size: 17px; }
   .fam__more { font-size: 15px; }
   .fam__times { margin-top: 0; flex: 1; }
@@ -109,7 +116,7 @@ body { background: #08080a; -webkit-font-smoothing: antialiased; }
       </ul>
       <div class="fam__buy">
         <div class="fam__price">
-          <div class="fam__num">$395</div>
+          <div class="fam__num"><span class="fam__sale"><span class="fam__was"><b>Sale</b><span>was <s>$395</s></span></span><span>$350</span></span></div>
           <p class="fam__for">for up to 4 people</p>
           <p class="fam__more">+$50 each extra person, up to 8</p>
         </div>
