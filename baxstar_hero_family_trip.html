@@ -122,6 +122,34 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
 }
 @media (max-width:1239.9px){.dp__copy{display:contents}}
 @media (prefers-reduced-motion:reduce){.dp *{transition:none!important;animation:none!important}.dp__snow{display:none}}
+/* ---- PHONE LAYOUT v2 (Dec 27 2026): less sky, the name on one line above the slogan, 2.5 hours on a ribbon under it,
+   the fish finder beside the price and Claim a date right under them ---- */
+@media (max-width:699.9px){
+  .dp{--sf2:min(26px,7.5vw);--nh:15vw;--uw:min(37vw,160px);--top:calc(78px + 48.2vw + 2.12*var(--sf2))}
+  .dp__tag{top:12px}
+  .dp__name{top:50px;bottom:auto;height:var(--nh);white-space:nowrap}
+  .dp__name span{display:inline}.dp__name span+span{margin-left:.2em}
+  .dp__slo{top:calc(58px + var(--nh));font-size:var(--sf2)}
+  .dp__hrs{left:20px;top:calc(66px + var(--nh) + 2.12*var(--sf2));bottom:auto;gap:6px;align-items:baseline;padding:6px 13px 3px;background:var(--gold);color:#08080a;text-shadow:none;font:400 27px/.9 'Bebas Neue',sans-serif;letter-spacing:.03em;transform:skewX(-12deg);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .dp__hrs b,.dp__hrs span{display:block;transform:skewX(12deg)}.dp__hrs span{font-size:.62em;letter-spacing:.1em}
+  .is-dusk .dp__hrs{text-shadow:none}
+  .dp__water{padding-top:10px}
+  .dp__deal{display:contents}
+  .dp__num{font-size:64px;width:calc(100% - var(--uw) - 12px);min-width:0}
+  .dp__for{width:calc(100% - var(--uw) - 12px);margin-top:4px;min-height:calc(var(--uw)*.91 - 56px);font-size:15px}
+  .dp__for strong{font-size:min(19px,5.3vw)}
+  .dp__cta{order:1;margin-top:8px}
+  .dp__btn{min-height:54px}
+  .dp__step{order:2;margin-top:12px;gap:6px}
+  .dp__step output{min-width:48px}
+  .dp__save{order:3;margin-top:4px;font-size:min(17px,5vw)}
+  .dp__live{display:contents}
+  .dp__live strong{position:absolute;z-index:3;right:16px;top:12px;width:var(--uw);font-size:calc(var(--uw)*.172);line-height:.95;white-space:nowrap}
+  .dp__live span{order:4;margin-top:18px}
+  .dp__unit{--uw:min(37vw,160px);left:auto;right:16px;top:calc(17px + var(--uw)*.172)}
+  .dp__tank{order:5;height:190px}
+  .dp__body{order:6}.dp__times{order:7}
+}
 </style>
 </head>
 <body>
@@ -415,7 +443,7 @@ void main(){
     var cy = L.tank.y + L.tank.h * (phone ? .56 : .50); L.jig = cy; L.apex = [hx - L.hw * .52, L.floor + (phone ? 9 : 15)]; L.half = phone ? .60 : .50; L.mid = phone ? W * .70 : hx + L.tank.w * .10; L.reach = Math.min(H, L.tank.y + L.tank.h + (phone ? 30 : 120)) - L.apex[1];
     L.calm = W >= 1240 ? [W * .36, W * .11, .78] : phone ? [-9, 1, 0, L.tank.y] : [W * .46, W * .1, .7];
     // the fish finder stands in the tank, right under its line of words
-    var o = $('dpO'), fu = $('dpU'); if (W < 700) { o.style.top = ''; fu.style.top = (L.tank.y - L.floor + 10) + 'px'; } else if (W < 1240) { fu.style.top = ''; o.style.top = Math.max(8, L.tank.y - L.floor + L.tank.h - o.offsetHeight - 14) + 'px'; } else { o.style.top = ''; fu.style.top = ''; }
+    var o = $('dpO'), fu = $('dpU'); if (W < 700) { o.style.top = ''; fu.style.top = ''; } else if (W < 1240) { fu.style.top = ''; o.style.top = Math.max(8, L.tank.y - L.floor + L.tank.h - o.offsetHeight - 14) + 'px'; } else { o.style.top = ''; fu.style.top = ''; }
     stills(wasN === null ? calm : wasN);
     if (!S.ok) { letters(); return; }
     D = Math.min(window.devicePixelRatio || 1, W * H > 9e5 ? 1.5 : 2) * Q; var g = $('dpG'); g.width = Math.round(W * D); g.height = Math.round(H * D);
@@ -448,15 +476,17 @@ void main(){
   function letters(){
     if (!L.name) return; var N = L.name, pad = 22, c = document.createElement('canvas'), x = c.getContext('2d'), F = "'Bebas Neue',sans-serif", cap = .70, q = Math.max(D, 1.5);
     x.font = '400 100px ' + F; var adv = function(w){ return w.split('').map(function(ch, i){ return x.measureText(w.slice(0, i + 1)).width - x.measureText(w.slice(0, i)).width; }); }, a = adv('FAMILY'), b = adv('TRIP'), sa = a.reduce(function(s, v){ return s + v; }, 0);
-    var gap = N.h * .055, f = Math.min((N.h - gap) / 2 / cap, N.w / (sa + 11) * 100), tr = f * .022, h = f * cap, w = sa * f / 100 + 5 * tr, foot = N.y + N.h; gap = Math.min(gap, h * .12);
-    L.rect = [N.x - pad, foot - 2 * h - gap - pad, w + 2 * pad, 2 * h + gap + 2 * pad]; L.foot = foot;
-    var T = $('dp-title').style, X = $('dpH').style, tw = b.reduce(function(s, v){ return s + v; }, 0) * f / 100 + 3 * tr; T.fontSize = f + 'px'; T.lineHeight = (h + gap) + 'px'; T.display = 'block'; T.paddingTop = (N.h - 2 * h - gap) + 'px';
-    X.setProperty('--h', h.toFixed(1) + 'px'); X.left = (N.x + tw + h * (W < 700 ? .22 : .34)) + 'px'; X.bottom = (L.top - foot) + 'px';
-    var hl = parseFloat(X.left), hw = $('dpH').offsetWidth, room = (W < 700 ? W - 14 : L.plate[0] + L.plate[2] * .497 - 12) - hl; if (hw > room) X.setProperty('--h', (h * Math.max(.5, room / hw)).toFixed(1) + 'px');   // never into the house
+    var one = W < 700, sb = b.reduce(function(s, v){ return s + v; }, 0), sp = one ? 20 : 0;                      // phones: FAMILY TRIP on one row
+    var gap = one ? 0 : N.h * .055, f = one ? Math.min(N.h / cap, N.w / (sa + sp + sb + 22) * 100) : Math.min((N.h - gap) / 2 / cap, N.w / (sa + 11) * 100), tr = f * .022, h = f * cap, w = one ? (sa + sp + sb) * f / 100 + 9 * tr : sa * f / 100 + 5 * tr, foot = N.y + N.h; gap = Math.min(gap, h * .12);
+    L.rect = one ? [N.x - pad, foot - h - pad, w + 2 * pad, h + 2 * pad] : [N.x - pad, foot - 2 * h - gap - pad, w + 2 * pad, 2 * h + gap + 2 * pad]; L.foot = foot;
+    var T = $('dp-title').style, X = $('dpH').style, tw = b.reduce(function(s, v){ return s + v; }, 0) * f / 100 + 3 * tr; T.fontSize = f + 'px'; T.lineHeight = (h + gap) + 'px'; T.display = 'block'; T.paddingTop = (one ? N.h - h : N.h - 2 * h - gap) + 'px'; T.letterSpacing = one ? tr + 'px' : '';
+    if (one) { X.removeProperty('--h'); X.left = ''; X.bottom = ''; }                                                       // phones: the hours are a ribbon placed by the styles
+    else { X.setProperty('--h', h.toFixed(1) + 'px'); X.left = (N.x + tw + h * .34) + 'px'; X.bottom = (L.top - foot) + 'px';
+    var hl = parseFloat(X.left), hw = $('dpH').offsetWidth, room = (L.plate[0] + L.plate[2] * .497 - 12) - hl; if (hw > room) X.setProperty('--h', (h * Math.max(.5, room / hw)).toFixed(1) + 'px'); }   // never into the house
     if (!S.ok) return;
     c.width = Math.round(L.rect[2] * q); c.height = Math.round(L.rect[3] * q); x = c.getContext('2d'); x.scale(q, q); x.fillStyle = '#000'; x.fillRect(0, 0, L.rect[2], L.rect[3]); x.fillStyle = '#fff'; x.font = '400 ' + f + 'px ' + F; x.textBaseline = 'alphabetic';
     function word(t, ad, left, y){ t.split('').forEach(function(ch, i){ x.fillText(ch, left, y); left += ad[i] * f / 100 + tr; }); }
-    word('FAMILY', a, pad, pad + h); word('TRIP', b, pad, pad + 2 * h + gap); S.put(S.T.tLet, c);
+    if (one) { word('FAMILY', a, pad, pad + h); word('TRIP', b, pad + (sa + sp) * f / 100 + 6 * tr, pad + h); } else { word('FAMILY', a, pad, pad + h); word('TRIP', b, pad, pad + 2 * h + gap); } S.put(S.T.tLet, c);
   }
 
   /* ---- fish: painted pike, walleye, perch and crappie ---- */
