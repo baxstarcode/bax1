@@ -35,10 +35,6 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
 /* ---- the name: the live picture draws it as blocks of lake ice standing on the snow ---- */
 .dp__name{position:absolute;z-index:2;left:16px;bottom:calc(33.2vw + 12px);width:calc(100% - 32px);height:26.8vw;font:400 17.6vw/.76 'Bebas Neue',sans-serif;color:#0d3644;text-transform:uppercase;transition:color .5s;pointer-events:none}
 .is-dusk .dp__name{color:#f0ece4}.dp.live .dp__name{color:transparent}.dp__name span{display:block}
-/* ---- how long it is: beside the name, sized to its second row by the script ---- */
-.dp__hrs{--h:50px;position:absolute;z-index:4;left:190px;bottom:8px;display:flex;align-items:baseline;gap:calc(var(--h)*.09);color:var(--ink);text-shadow:0 0 10px rgba(255,255,255,.5),0 0 2px rgba(255,255,255,.3);transition:color .12s,text-shadow .12s;white-space:nowrap;font:400 calc(var(--h)*1.06)/.72 'Bebas Neue',sans-serif;letter-spacing:.01em}
-.dp__hrs b{font-weight:400}.dp__hrs span{font-size:.5em;letter-spacing:.05em}
-.is-dusk .dp__hrs{text-shadow:0 1px 2px rgba(10,6,12,.6),0 0 14px rgba(10,6,12,.55)}
 @media (max-width:699.9px){.dp:not(.is-dusk) .dp__tag,.dp:not(.is-dusk) .dp__slo{color:#fff;text-shadow:0 1px 2px rgba(6,24,60,.5),0 0 12px rgba(6,30,80,.6)}}
 .dp__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* ---- the ice: about as thick as a crappie is long ---- */
@@ -72,6 +68,7 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
 .dp__live span{display:block;margin-top:4px;font-size:16px;line-height:1.25;font-weight:600;color:var(--gold)}
 .dp__body{margin-top:4px;font-size:17px;line-height:1.45;font-weight:500;color:#e8e6e0}
 .dp__body strong{font-weight:700;color:#fff}
+.dp__body small{font-size:14px;white-space:nowrap}
 .dp__times{display:grid;gap:10px;margin-top:18px}
 .dp__times button{position:relative;display:block;width:100%;text-align:left;padding:11px 14px 12px;background:rgba(8,8,10,.66);border-left:3px solid rgba(193,39,45,.65);transition:background .3s,border-color .3s,box-shadow .3s}
 .dp__times button[aria-pressed=true]{background:rgba(8,8,10,.84);border-left-color:var(--red2);box-shadow:inset 0 0 0 1px rgba(201,168,76,.5)}
@@ -122,7 +119,7 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
 }
 @media (max-width:1239.9px){.dp__copy{display:contents}}
 @media (prefers-reduced-motion:reduce){.dp *{transition:none!important;animation:none!important}.dp__snow{display:none}}
-/* ---- PHONE LAYOUT v2 (Dec 27 2026): less sky, the name on one line above the slogan, 2.5 hours on a ribbon under it,
+/* ---- PHONE LAYOUT v2 (Dec 27 2026): less sky, the name on one line above the slogan,
    the fish finder beside the price and Claim a date right under them ---- */
 @media (max-width:699.9px){
   .dp{--sf2:min(26px,7.5vw);--nh:15vw;--uw:min(37vw,160px);--top:calc(78px + 48.2vw + 2.12*var(--sf2))}
@@ -130,9 +127,6 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
   .dp__name{top:50px;bottom:auto;height:var(--nh);white-space:nowrap}
   .dp__name span{display:inline}.dp__name span+span{margin-left:.2em}
   .dp__slo{top:calc(58px + var(--nh));font-size:var(--sf2)}
-  .dp__hrs{left:20px;top:calc(66px + var(--nh) + 2.12*var(--sf2));bottom:auto;gap:6px;align-items:baseline;padding:6px 13px 3px;background:var(--gold);color:#08080a;text-shadow:none;font:400 27px/.9 'Bebas Neue',sans-serif;letter-spacing:.03em;transform:skewX(-12deg);box-shadow:0 4px 14px rgba(0,0,0,.3)}
-  .dp__hrs b,.dp__hrs span{display:block;transform:skewX(12deg)}.dp__hrs span{font-size:.62em;letter-spacing:.1em}
-  .is-dusk .dp__hrs{text-shadow:none}
   .dp__water{padding-top:10px}
   .dp__deal{display:contents}
   .dp__num{font-size:64px;width:calc(100% - var(--uw) - 12px);min-width:0}
@@ -147,8 +141,8 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
   .dp__live strong{position:absolute;z-index:3;right:16px;top:12px;width:var(--uw);font-size:calc(var(--uw)*.172);line-height:.95;white-space:nowrap}
   .dp__live span{order:4;margin-top:18px}
   .dp__unit{--uw:min(37vw,160px);left:auto;right:16px;top:calc(17px + var(--uw)*.172)}
-  .dp__tank{order:5;height:190px}
-  .dp__body{order:6}.dp__times{order:7}
+  .dp__tank{order:5;height:170px}
+  .dp__body{order:6}.dp__body small{display:block;margin-top:2px;line-height:18px}.dp__times{order:7}
 }
 </style>
 </head>
@@ -159,7 +153,6 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
   <div class="dp__top">
     <p class="dp__tag"><span class="dp__plate"><b>Limited time</b></span><b class="dp__days" id="dpD"></b><span id="dpL">Last trips January 3.</span></p>
     <h1 class="dp__name" id="dp-title" aria-label="Family Trip"><span aria-hidden="true">Family</span><span aria-hidden="true">Trip</span></h1>
-    <p class="dp__hrs" id="dpH"><b id="dpHb">2.5</b><span>hours</span></p>
     <p class="dp__slo"><span>Long enough for the sunset bite.</span><span>Short enough that nobody cries.</span></p>
     <canvas class="dp__snow" id="dpS" aria-hidden="true"></canvas>
   </div>
@@ -168,12 +161,12 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
     <div class="dp__copy">
       <div class="dp__deal">
         <strong class="dp__num" id="dpP">$350</strong>
-        <p class="dp__for"><strong id="dpF">for up to 4 people</strong><span id="dpE">$87.50 each, 2.5 hours</span></p>
+        <p class="dp__for"><strong id="dpF">for up to 4 people</strong><span id="dpE">$87.50 each</span></p>
         <div class="dp__step" role="group" aria-label="Party size"><span>How many of you?</span><button type="button" id="dpMinus" aria-label="One fewer person"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></span></button><output id="dpN" aria-live="polite">4</output><button type="button" id="dpPlus" aria-label="One more person"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></span></button></div>
         <p class="dp__save" id="dpV">4 people save $200 over our 4 hour trip.</p>
       </div>
       <div class="dp__cta"><a class="dp__btn" id="dpB" data-track="family-trip-hero-v3" target="_top" aria-label="See all services and rentals"><span>See All Services &amp; Rentals</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
-      <p class="dp__body"><strong>Strong black ice on Little Detroit.</strong> Good news for every house and service we offer. Family Trips are private: warm house, ride out and back, guide, gear, live bait and cameras.</p>
+      <p class="dp__body"><strong>Strong black ice on Little Detroit.</strong> Good news for every house and service we offer. Family Trips are private: warm house, ride out and back, guide, gear, live bait and cameras. <small>Each trip is <span id="dpHb">2.5</span> hours.</small></p>
     </div>
     <div class="dp__tank" id="dpK" aria-hidden="true"></div>
     <div class="dp__sonar" id="dpO">
@@ -400,7 +393,7 @@ void main(){
     book: 'https://fareharbor.com/embeds/book/baxstarfishing/?full-items=yes&flow=576827&back=https://www.baxstarfishing.com/',   // everything: ice first, then summer and gift cards (was item 782848, flow 1582356)
     lastDay: '2027-01-03',                                   // last Family Trip date on the calendar
     price: { 4: 350, 5: 400, 6: 450, 7: 500, 8: 550 },       // whole party. Sale price since Dec 26 2026 (it was 395)
-    hours: '2.5',                                            // length of this trip
+    hours: '2.5',                                            // length of this trip, shown once, in the small print under the button
     fourHour: { 4: 550, 5: 600, 6: 680, 7: 840, 8: 945 },    // same party on the 4 hour guided trip (353022). Empty {} hides the savings line
     files: 'v3/',                                            // folder with the pictures and the two lantern clips
     play: { day: 7, dusk: 5.4, night: 4, dawn: 1.5, cheer: 2.2 }   // seconds in one loop. Night is at least this long, and ends "cheer" seconds after the evening's one fish is up on the tent wall
@@ -411,7 +404,7 @@ void main(){
   var party = 4, money = function(n){ return '$' + (Math.round(n * 100) / 100).toFixed(2); };
   function price(n){ party = Math.max(4, Math.min(8, n)); var p = CFG.price[party];
     var P = $('dpP'); if (P.textContent !== '$' + p) { P.textContent = '$' + p; P.classList.remove('tick'); void P.offsetWidth; P.classList.add('tick'); } $('dpN').textContent = party; $('dpF').textContent = party === 4 ? 'for up to 4 people' : 'for ' + party + ' people';
-    $('dpE').textContent = money(p / party) + ' each, ' + CFG.hours + ' hours'; var sv = (CFG.fourHour[party] || 0) - p; $('dpV').textContent = sv > 0 ? party + ' people save $' + sv + ' over our 4 hour trip.' : ''; $('dpV').style.display = sv > 0 ? '' : 'none'; $('dpMinus').disabled = party === 4; $('dpPlus').disabled = party === 8; }
+    $('dpE').textContent = money(p / party) + ' each'; var sv = (CFG.fourHour[party] || 0) - p; $('dpV').textContent = sv > 0 ? party + ' people save $' + sv + ' over our 4 hour trip.' : ''; $('dpV').style.display = sv > 0 ? '' : 'none'; $('dpMinus').disabled = party === 4; $('dpPlus').disabled = party === 8; }
   $('dpMinus').onclick = function(){ price(party - 1); }; $('dpPlus').onclick = function(){ price(party + 1); };
   price(4); $('dpHb').textContent = CFG.hours;
   var dayKey = null;                                          // days left, on Detroit Lakes time, kept current while the page stays open
@@ -491,10 +484,7 @@ void main(){
     var one = W < 700, sb = b.reduce(function(s, v){ return s + v; }, 0), sp = one ? 20 : 0;                      // phones: FAMILY TRIP on one row
     var gap = one ? 0 : N.h * .055, f = one ? Math.min(N.h / cap, N.w / (sa + sp + sb + 22) * 100) : Math.min((N.h - gap) / 2 / cap, N.w / (sa + 11) * 100), tr = f * .022, h = f * cap, w = one ? (sa + sp + sb) * f / 100 + 9 * tr : sa * f / 100 + 5 * tr, foot = N.y + N.h; gap = Math.min(gap, h * .12);
     L.rect = one ? [N.x - pad, foot - h - pad, w + 2 * pad, h + 2 * pad] : [N.x - pad, foot - 2 * h - gap - pad, w + 2 * pad, 2 * h + gap + 2 * pad]; L.foot = foot;
-    var T = $('dp-title').style, X = $('dpH').style, tw = b.reduce(function(s, v){ return s + v; }, 0) * f / 100 + 3 * tr; T.fontSize = f + 'px'; T.lineHeight = (h + gap) + 'px'; T.display = 'block'; T.paddingTop = (one ? N.h - h : N.h - 2 * h - gap) + 'px'; T.letterSpacing = one ? tr + 'px' : '';
-    if (one) { X.removeProperty('--h'); X.left = ''; X.bottom = ''; }                                                       // phones: the hours are a ribbon placed by the styles
-    else { X.setProperty('--h', h.toFixed(1) + 'px'); X.left = (N.x + tw + h * .34) + 'px'; X.bottom = (L.top - foot) + 'px';
-    var hl = parseFloat(X.left), hw = $('dpH').offsetWidth, room = (L.plate[0] + L.plate[2] * .497 - 12) - hl; if (hw > room) X.setProperty('--h', (h * Math.max(.5, room / hw)).toFixed(1) + 'px'); }   // never into the house
+    var T = $('dp-title').style; T.fontSize = f + 'px'; T.lineHeight = (h + gap) + 'px'; T.display = 'block'; T.paddingTop = (one ? N.h - h : N.h - 2 * h - gap) + 'px'; T.letterSpacing = one ? tr + 'px' : '';
     if (!S.ok) return;
     c.width = Math.round(L.rect[2] * q); c.height = Math.round(L.rect[3] * q); x = c.getContext('2d'); x.scale(q, q); x.fillStyle = '#000'; x.fillRect(0, 0, L.rect[2], L.rect[3]); x.fillStyle = '#fff'; x.font = '400 ' + f + 'px ' + F; x.textBaseline = 'alphabetic';
     function word(t, ad, left, y){ t.split('').forEach(function(ch, i){ x.fillText(ch, left, y); left += ad[i] * f / 100 + tr; }); }
