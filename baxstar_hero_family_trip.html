@@ -139,7 +139,7 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
   .dp__for{width:calc(100% - var(--uw) - 12px);margin-top:4px;min-height:calc(var(--uw)*.91 - 56px);font-size:15px}
   .dp__for strong{font-size:min(19px,5.3vw)}
   .dp__cta{order:1;margin-top:8px}
-  .dp__btn{min-height:54px}
+  .dp__btn{min-height:54px;padding:0 10px;gap:8px;font-size:min(16px,4.35vw);letter-spacing:.045em}
   .dp__step{order:2;margin-top:12px;gap:6px}
   .dp__step output{min-width:48px}
   .dp__save{order:3;margin-top:4px;font-size:min(17px,5vw)}
@@ -172,8 +172,8 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
         <div class="dp__step" role="group" aria-label="Party size"><span>How many of you?</span><button type="button" id="dpMinus" aria-label="One fewer person"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></span></button><output id="dpN" aria-live="polite">4</output><button type="button" id="dpPlus" aria-label="One more person"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></span></button></div>
         <p class="dp__save" id="dpV">4 people save $200 over our 4 hour trip.</p>
       </div>
-      <div class="dp__cta"><a class="dp__btn" id="dpB" data-track="family-trip-hero-v3" target="_top" aria-label="Claim a date for the Family Trip"><span>Claim a date</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
-      <p class="dp__body"><strong>Strong black ice on Little Detroit.</strong> A warm, premium insulated house. A ride out to the house and back. Private, with your guide, gear, live bait and underwater cameras.</p>
+      <div class="dp__cta"><a class="dp__btn" id="dpB" data-track="family-trip-hero-v3" target="_top" aria-label="See all services and rentals"><span>See All Services &amp; Rentals</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+      <p class="dp__body"><strong>Strong black ice on Little Detroit.</strong> Good news for every house and service we offer. Family Trips are private: warm house, ride out and back, guide, gear, live bait and cameras.</p>
     </div>
     <div class="dp__tank" id="dpK" aria-hidden="true"></div>
     <div class="dp__sonar" id="dpO">
@@ -397,7 +397,7 @@ void main(){
   'use strict';
   /* ---- everything you would ever change is here ---- */
   var CFG = {
-    book: 'https://fareharbor.com/embeds/book/baxstarfishing/items/782848/?full-items=yes&flow=1582356&back=https://www.baxstarfishing.com/',
+    book: 'https://fareharbor.com/embeds/book/baxstarfishing/?full-items=yes&flow=576827&back=https://www.baxstarfishing.com/',   // everything: ice first, then summer and gift cards (was item 782848, flow 1582356)
     lastDay: '2027-01-03',                                   // last Family Trip date on the calendar
     price: { 4: 350, 5: 400, 6: 450, 7: 500, 8: 550 },       // whole party. Sale price since Dec 26 2026 (it was 395)
     hours: '2.5',                                            // length of this trip
