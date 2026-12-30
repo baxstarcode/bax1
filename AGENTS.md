@@ -65,6 +65,8 @@ Family Trip hero, button and ice line (December 28, 2026; Brady: "change Cl;aim 
 
 Family Trip hero, trip length (December 28, 2026; Brady: "Take 2.5 hours out completely from main title area and remvoe it from the wording on screen.  Find another wait to incormorate it in smaller letters."): the 2.5 hours counter beside the name (desktop), the gold ribbon (phones) and the "2.5 hours" in the price line are gone. It is said once, in 14 px type at the end of the ice line: "Each trip is 2.5 hours." (`hours` in `CFG`). Do not put it back by the name or the price. On phones the fish tank is 170 tall, was 190, so the box height stays 1137.
 
+Family Trip hero, party line (December 30, 2026; Brady picked "1 to 4 people"): the line beside the price says "1 to 4 people", was "for up to 4 people". At 5 to 8 it says "5 people" and so on, was "for 5 people".
+
 The ice houses banner is built from native Wix parts. Its look: site title font (Bebas Neue) for the heading and house names, Barlow for labels and buttons, gold `#C9A84C`, button red `#C1272D`, fade from `#08080A` to `#3D0A0E`. The slant lives in each button's own style (`transform: skewX(-12deg)` on the button, `skewX(12deg)` on its label), so no site-wide code is involved.
 
 The questions have a second copy: `faq_homepage_schema.json` is the same 6 questions as FAQ structured data in the homepage's own SEO tags (Wix Item SEO Tags API, `STATIC_PAGE/o1q56`, a 13th tag after the 12 that were there). Change a question or answer in both places. In spring, when `baxstar_faq_light_summer.html` goes back in the box, take that tag out or swap its questions too. The API replaces the whole tag list, so send every existing tag back with it, and do it with the Wix editor closed.

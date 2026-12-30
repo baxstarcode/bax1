@@ -161,7 +161,7 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
     <div class="dp__copy">
       <div class="dp__deal">
         <strong class="dp__num" id="dpP">$350</strong>
-        <p class="dp__for"><strong id="dpF">for up to 4 people</strong><span id="dpE">$87.50 each</span></p>
+        <p class="dp__for"><strong id="dpF">1 to 4 people</strong><span id="dpE">$87.50 each</span></p>
         <div class="dp__step" role="group" aria-label="Party size"><span>How many of you?</span><button type="button" id="dpMinus" aria-label="One fewer person"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></span></button><output id="dpN" aria-live="polite">4</output><button type="button" id="dpPlus" aria-label="One more person"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></span></button></div>
         <p class="dp__save" id="dpV">4 people save $200 over our 4 hour trip.</p>
       </div>
@@ -403,7 +403,7 @@ void main(){
 
   var party = 4, money = function(n){ return '$' + (Math.round(n * 100) / 100).toFixed(2); };
   function price(n){ party = Math.max(4, Math.min(8, n)); var p = CFG.price[party];
-    var P = $('dpP'); if (P.textContent !== '$' + p) { P.textContent = '$' + p; P.classList.remove('tick'); void P.offsetWidth; P.classList.add('tick'); } $('dpN').textContent = party; $('dpF').textContent = party === 4 ? 'for up to 4 people' : 'for ' + party + ' people';
+    var P = $('dpP'); if (P.textContent !== '$' + p) { P.textContent = '$' + p; P.classList.remove('tick'); void P.offsetWidth; P.classList.add('tick'); } $('dpN').textContent = party; $('dpF').textContent = party === 4 ? '1 to 4 people' : party + ' people';
     $('dpE').textContent = money(p / party) + ' each'; var sv = (CFG.fourHour[party] || 0) - p; $('dpV').textContent = sv > 0 ? party + ' people save $' + sv + ' over our 4 hour trip.' : ''; $('dpV').style.display = sv > 0 ? '' : 'none'; $('dpMinus').disabled = party === 4; $('dpPlus').disabled = party === 8; }
   $('dpMinus').onclick = function(){ price(party - 1); }; $('dpPlus').onclick = function(){ price(party + 1); };
   price(4); $('dpHb').textContent = CFG.hours;
