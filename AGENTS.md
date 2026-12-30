@@ -67,6 +67,8 @@ Family Trip hero, trip length (December 28, 2026; Brady: "Take 2.5 hours out com
 
 Family Trip hero, party line (December 30, 2026; Brady picked "1 to 4 people"): the line beside the price says "1 to 4 people", was "for up to 4 people". At 5 to 8 it says "5 people" and so on, was "for 5 people".
 
+Family Trip hero, browsers without 3D graphics (December 30, 2026; Brady: "Only if it doesn't ruin the cool homepage"): a browser with no WebGL2 gets the still picture from `stills()`. It used to ask for `v3/*.webp`, which is not on the live site, so it showed plain color. It now uses the pictures already inside the file (`DP_INLINE`), only when `S.ok` is false. With WebGL2 nothing changes: the drawn frame matched pixel for pixel at 320, 390, 820, 1440 and 1728 wide. The fish and the fish finder still need WebGL2.
+
 The ice houses banner is built from native Wix parts. Its look: site title font (Bebas Neue) for the heading and house names, Barlow for labels and buttons, gold `#C9A84C`, button red `#C1272D`, fade from `#08080A` to `#3D0A0E`. The slant lives in each button's own style (`transform: skewX(-12deg)` on the button, `skewX(12deg)` on its label), so no site-wide code is involved.
 
 The questions have a second copy: `faq_homepage_schema.json` is the same 6 questions as FAQ structured data in the homepage's own SEO tags (Wix Item SEO Tags API, `STATIC_PAGE/o1q56`, a 13th tag after the 12 that were there). Change a question or answer in both places. In spring, when `baxstar_faq_light_summer.html` goes back in the box, take that tag out or swap its questions too. The API replaces the whole tag list, so send every existing tag back with it, and do it with the Wix editor closed.
