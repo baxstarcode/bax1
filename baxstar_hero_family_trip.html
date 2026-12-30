@@ -457,13 +457,13 @@ void main(){
   }
   /* the still picture: what shows before the live one is up, and in a browser that cannot draw it */
   function stills(n){
-    var k = L.k, c = CAM[k], P = L.plate, d = n ? '-twi' : '-noon', hz = Math.round(L.hz), rows = (c.rows[1] - c.rows[0]) * P[3], wh = H - L.floor;
+    var pic = function(f){ return !S.ok && (window.DP_INLINE || {})[f] || CFG.files + f; }, k = L.k, c = CAM[k], P = L.plate, d = n ? '-twi' : '-noon', hz = Math.round(L.hz), rows = (c.rows[1] - c.rows[0]) * P[3], wh = H - L.floor;
     function lay(id, name, x, w, top, h, by, bh){ var b = $(id); b.style.cssText = 'left:0;right:0;overflow:hidden;top:' + top + 'px;height:' + h + 'px';
-      b.innerHTML = [-1, 0, 1].map(function(j){ return '<i style="left:' + (x + j * w) + 'px;width:' + w + 'px;top:0;height:100%;background:url(' + CFG.files + name + '.webp) 0 ' + by + 'px/' + w + 'px ' + bh + 'px no-repeat' + (j ? ';transform:scaleX(-1)' : '') + '"></i>'; }).join(''); }
+      b.innerHTML = [-1, 0, 1].map(function(j){ return '<i style="left:' + (x + j * w) + 'px;width:' + w + 'px;top:0;height:100%;background:url(' + pic(name + '.webp') + ') 0 ' + by + 'px/' + w + 'px ' + bh + 'px no-repeat' + (j ? ';transform:scaleX(-1)' : '') + '"></i>'; }).join(''); }
     lay('dpU1', k + d, P[0], P[2], P[1] + c.rows[0] * P[3], rows, 0, rows);
     lay('dpU2', 'w' + d, L.wx[0], L.wx[1], L.floor, wh, -wh * 184 / 694, wh * 878 / 694);
     lay('dpU3', 'w' + d, L.wx[0], L.wx[1], L.top, L.slab, -L.slab * 110 / 74, L.slab * 878 / 74);
-    var l = c.lant, fade = 'transparent,#000 6%,#000 94%,transparent)'; $('dpU4').style.cssText = 'display:' + (n ? 'block' : 'none') + ';left:' + (P[0] + l[0] * P[2]) + 'px;top:' + (P[1] + l[1] * P[3]) + 'px;width:' + l[2] * P[2] + 'px;height:' + l[3] * P[3] + 'px;background:url(' + CFG.files + k + '-lantern.jpg) 0 0/100% 100%;mask:linear-gradient(90deg,' + fade + ',linear-gradient(' + fade + ';mask-composite:intersect';
+    var l = c.lant, fade = 'transparent,#000 6%,#000 94%,transparent)'; $('dpU4').style.cssText = 'display:' + (n ? 'block' : 'none') + ';left:' + (P[0] + l[0] * P[2]) + 'px;top:' + (P[1] + l[1] * P[3]) + 'px;width:' + l[2] * P[2] + 'px;height:' + l[3] * P[3] + 'px;background:url(' + pic(k + '-lantern.jpg') + ') 0 0/100% 100%;mask:linear-gradient(90deg,' + fade + ',linear-gradient(' + fade + ';mask-composite:intersect';
     $('dpU1').parentNode.style.background = n ? 'linear-gradient(#1a0a0e,#3a1512 ' + hz + 'px,#4c3338 ' + hz + 'px,#5a3b38 ' + L.top + 'px,#0b1c26 ' + L.top + 'px,#04121b)' : 'linear-gradient(#5aa5e2,#b4d8f2 ' + hz + 'px,#e6eef8 ' + hz + 'px,#eef3fb ' + L.top + 'px,#0b1318 ' + L.top + 'px,#04323f ' + L.floor + 'px,#03202a)';
   }
   function unit(){ return L.k === 'p' ? .78 : clamp(L.plate[2] / 1288, .66, 1.14); }
