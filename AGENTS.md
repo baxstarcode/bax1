@@ -64,6 +64,14 @@ The questions have a second copy: `faq_homepage_schema.json` is the same 6 quest
 Four-wheelers and 4x4 (Brady, Dec 23: "Remove all four-wheeler language from all other questions because this shit will scare people away. And nobody has a four-wheeler."): four-wheelers come up in one place on the site, the homepage question about ice thickness, and it says Baxstar brings it. The renter's own 4x4 vehicle is mentioned on the rental pages and `/icefishing` only, as "Bring a 4x4 vehicle for the drive out". Never "required" or "preferred". `/datenight` says "Bring a 4x4 or all-wheel-drive vehicle." (Brady, Dec 23: "Soften it"); no lines about accidents, shovels or towing.
 - Catch and release (Brady, Dec 23 2026: "It's true, but you can't say that."): mention it only as the guest's choice. Never write that Baxstar promotes it, and never promise a lot of fish to take home. Homepage wording: "Catch, photo, release, or keep a few for dinner. It's up to you." The "On the ice" lines in `baxstar_whats_included.html` are short phrases.
 
+## 5a. Waiver page (December 31, 2026)
+
+`/waiver` (page `m24d2`, hidden from the top menu) is one full-width box: `baxstar_waiver.html`, Wix box `comp-myb6qwe41`, 1126 on phones, 855 on desktop. One button per FareHarbor waiver, grouped Ice and Summer. Guests reach it from "Sign Your Waiver" in the footer, under Plan Your Trip.
+
+- The seven addresses are FareHarbor's own. Never press "Regenerate link & QR code" on a waiver there: it kills the button here. If a waiver is replaced, change its address in this file.
+- A waiver signed this way shows in FareHarbor under Settings > Waivers > Signed waivers, not on the booking.
+- The site-wide footer is `baxstar_footer.html`, Wix box `comp-momfg44d`, 1049 on phones, 477 on desktop. Both files matched the live boxes by SHA-256 on December 31, 2026.
+
 ## 6. Ice fishing page, phones (December 23, 2026)
 
 `/icefishing` is native Wix (page `xhyqm`). Its phone view has its own parts, and desktop does not share them:
