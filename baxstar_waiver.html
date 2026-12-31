@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="indexifembedded">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- BAXSTAR FISHING · SIGN YOUR WAIVER
+     Lives on www.baxstarfishing.com/waiver as one full-width Wix HTML box.
+     Each button opens that activity's own FareHarbor waiver. The address of a
+     waiver changes only if someone presses "Regenerate link & QR code" on it in
+     FareHarbor (Settings > Waivers). If that happens, change it here too. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --black: #08080a; --panel: #131317; --red: #c1272d; --red-bright: #e63946;
+  --bone: #c8c5bd; --pearl: #e8e6e0;
+  --hairline: rgba(240,236,228,0.14);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-condensed: 'Barlow Condensed', sans-serif;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Baxstar frame standard v2: the frame never scrolls on its own. */
+html, body { height: auto; min-height: 0; overflow: hidden; }
+body { font-family: var(--font-body); background: var(--black); color: var(--pearl); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+
+/* Phone first */
+.waiver { position: relative; padding: 40px 18px 56px; }
+.waiver::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 80% 260px at 50% 0, rgba(193,39,45,0.16), transparent 70%);
+}
+.wrap { position: relative; max-width: 1120px; margin: 0 auto; }
+
+.tag { display: flex; align-items: center; gap: 12px; font-family: var(--font-condensed); font-weight: 600; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--red-bright); margin-bottom: 12px; }
+.tag::before { content: ''; width: 26px; height: 1px; background: var(--red); }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(52px, 17vw, 68px); line-height: 0.94; letter-spacing: 0.01em; text-transform: uppercase; color: var(--pearl); }
+h1 span { color: var(--red-bright); }
+.lead { font-size: 17px; line-height: 1.5; color: var(--bone); margin-top: 14px; }
+
+.groups { display: grid; gap: 36px; margin-top: 32px; }
+h2 { display: flex; align-items: center; gap: 16px; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--pearl); margin-bottom: 14px; }
+h2::after { content: ''; flex: 1; height: 1px; background: var(--hairline); }
+ul { list-style: none; display: grid; gap: 12px; padding: 0 9px; }
+
+/* The whole slab is the button. Same slant as every Baxstar button. */
+.sign {
+  display: grid; grid-template-columns: 1fr auto; min-height: 78px;
+  background: var(--panel); border: 1px solid var(--hairline);
+  transform: skewX(-12deg); overflow: hidden;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.sign > * { display: flex; }
+.sign > * > * { transform: skewX(12deg); }
+.sign__what { align-items: center; padding: 12px 6px 12px 20px; min-width: 0; }
+.sign__trip, .sign__note { display: block; text-wrap: balance; }
+.sign__trip { font-family: var(--font-display); font-size: 23px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--pearl); }
+.sign__note { margin-top: 4px; font-size: 14px; line-height: 1.3; color: var(--bone); }
+.sign__go { align-items: center; padding: 0 20px; background: var(--red); transition: background-color 0.25s var(--ease); }
+.sign__go > span { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-weight: 500; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; }
+.sign__go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.sign:hover, .sign:focus-visible { border-color: var(--red-bright); background: #1b1b20; }
+.sign:hover .sign__go, .sign:focus-visible .sign__go, .sign:active .sign__go { background: var(--red-bright); }
+.sign:focus-visible { outline: 2px solid var(--pearl); outline-offset: 3px; }
+
+@media (max-width: 359px) {
+  .sign__what { padding-left: 17px; }
+  .sign__go { padding: 0 13px; }
+  .sign__go > span { gap: 6px; letter-spacing: 0.12em; }
+}
+@media (min-width: 700px) {
+  .waiver { padding: 72px 40px 96px; }
+  h1 { font-size: clamp(76px, 8.4vw, 104px); }
+  .lead { font-size: 19px; margin-top: 18px; }
+  .groups { grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px; align-items: start; }
+  h2 { font-size: 36px; margin-bottom: 18px; }
+  ul { gap: 14px; }
+  .sign { min-height: 86px; }
+}
+@media (min-width: 1000px) {
+  .groups { gap: 72px; }
+  .sign__what { padding-left: 28px; }
+  .sign__trip { font-size: 27px; }
+  .sign__note { font-size: 15px; }
+  .sign__go { padding: 0 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .sign, .sign__go { transition: none; } }
+</style>
+</head>
+<body>
+<main class="waiver">
+  <div class="wrap">
+    <p class="tag">Before your trip</p>
+    <h1>Sign your <span>waiver</span></h1>
+    <p class="lead">Every adult signs. A parent or guardian signs for the kids.<br>Tap what you booked.</p>
+
+    <div class="groups">
+      <section aria-labelledby="ice">
+        <h2 id="ice">Ice</h2>
+        <ul>
+          <li><a class="sign" target="_top" href="https://fareharbor.com/waivers/link/12b14489-20df-4bd1-a290-d98796944be0/">
+            <span class="sign__what"><span><span class="sign__trip">Ice Castle or Date Night</span><span class="sign__note">Day or overnight</span></span></span>
+            <span class="sign__go"><span>Sign<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span>
+          </a></li>
+          <li><a class="sign" target="_top" href="https://fareharbor.com/waivers/link/877518cb-0481-4dfb-9d35-fe47f64b3728/">
+            <span class="sign__what"><span><span class="sign__trip">Day house or Ready-to-Fish</span><span class="sign__note">Wood, aluminum, tent</span></span></span>
+            <span class="sign__go"><span>Sign<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span>
+          </a></li>
+          <li><a class="sign" target="_top" href="https://fareharbor.com/waivers/link/fcbd13f4-901c-4fac-b9f9-6ad7125b7512/">
+            <span class="sign__what"><span><span class="sign__trip">Guided ice or Family Trip</span><span class="sign__note">Ice trip with a guide</span></span></span>
+            <span class="sign__go"><span>Sign<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span>
+          </a></li>
+          <li><a class="sign" target="_top" href="https://fareharbor.com/waivers/link/962fbe21-3ed6-4a49-8175-3e0bdad2ad1d/">
+            <span class="sign__what"><span><span class="sign__trip">Fish house services</span><span class="sign__note">Your own fish house</span></span></span>
+            <span class="sign__go"><span>Sign<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span>
+          </a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="summer">
+        <h2 id="summer">Summer</h2>
+        <ul>
+          <li><a class="sign" target="_top" href="https://fareharbor.com/waivers/link/9fa84d54-08da-4e29-9896-2ee0a3e19883/">
+            <span class="sign__what"><span><span class="sign__trip">Guided fishing trip</span><span class="sign__note">Boat trip with a guide</span></span></span>
+            <span class="sign__go"><span>Sign<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span>
+          </a></li>
+          <li><a class="sign" target="_top" href="https://fareharbor.com/waivers/link/fd334ab9-e51c-4e3c-84ba-7e7315fbb30b/">
+            <span class="sign__what"><span><span class="sign__trip">Pontoon rental</span><span class="sign__note">You drive</span></span></span>
+            <span class="sign__go"><span>Sign<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span>
+          </a></li>
+          <li><a class="sign" target="_top" href="https://fareharbor.com/waivers/link/92d42ef8-6838-43ec-99c3-b7e14ef97950/">
+            <span class="sign__what"><span><span class="sign__trip">Private lake cruise</span><span class="sign__note">We drive</span></span></span>
+            <span class="sign__go"><span>Sign<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></span>
+          </a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- BAXSTAR FRAME STANDARD v2 (2026-12-22)
+     1. The frame never scrolls on its own (overflow hidden on html and body), so
+        a swipe that starts inside it always moves the page.
+     2. It reports the height of its CONTENT, not of the window, so the frame can
+        shrink as well as grow.
+     3. It stays quiet while Wix has it laid out at almost no width. A height
+        measured then is thousands of px too tall. -->
+<script>
+(function(){
+  if (window.parent === window) return;
+  var lastH = 0;
+  function report(){
+    if (window.innerWidth < 200) return;
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if (h < 50 || Math.abs(h - lastH) < 1) return;
+    lastH = h;
+    try { window.parent.postMessage({ type: 'setHeight', height: h }, '*'); } catch(e){}
+  }
+  window.__baxstarReport = report;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', report);
+  else report();
+  window.addEventListener('load', report);
+  window.addEventListener('resize', report);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(report);
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(report).observe(document.documentElement); } catch(e){}
+  }
+  document.addEventListener('transitionend', report, true);
+  var ticks = 0;
+  var early = setInterval(function(){
+    report();
+    if (++ticks >= 30) { clearInterval(early); setInterval(report, 1500); }
+  }, 200);
+})();
+</script>
+</body>
+</html>
