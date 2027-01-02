@@ -26,7 +26,7 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
 .dp__top{position:relative;z-index:2;height:var(--top)}
 .dp__snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .dp__tag{position:absolute;z-index:4;left:14px;right:8px;top:14px;display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;font-size:14px;line-height:1.15;text-shadow:0 0 10px rgba(255,255,255,.45),0 0 2px rgba(255,255,255,.3);transition:color .12s,text-shadow .12s}
-.is-dusk .dp__tag,.is-dusk .dp__slo{text-shadow:0 1px 2px rgba(10,6,12,.6),0 0 14px rgba(10,6,12,.55)}
+.is-dusk .dp__tag,.is-dusk .dp__slo,.is-dusk .dp__and{text-shadow:0 1px 2px rgba(10,6,12,.6),0 0 14px rgba(10,6,12,.55)}
 .dp__plate{display:inline-block;text-shadow:none;padding:7px 13px 6px;background:var(--red);color:#fff;font:700 12px/1 'Barlow',sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transform:skewX(-12deg);box-shadow:0 4px 14px rgba(193,39,45,.4)}
 .dp__plate b{display:block;font-weight:700;transform:skewX(12deg)}
 .dp__days{font:400 30px/.8 'Bebas Neue',sans-serif;letter-spacing:.02em}
@@ -35,7 +35,10 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
 /* ---- the name: the live picture draws it as blocks of lake ice standing on the snow ---- */
 .dp__name{position:absolute;z-index:2;left:16px;bottom:calc(33.2vw + 12px);width:calc(100% - 32px);height:26.8vw;font:400 17.6vw/.76 'Bebas Neue',sans-serif;color:#0d3644;text-transform:uppercase;transition:color .5s;pointer-events:none}
 .is-dusk .dp__name{color:#f0ece4}.dp.live .dp__name{color:transparent}.dp__name span{display:block}
-@media (max-width:699.9px){.dp:not(.is-dusk) .dp__tag,.dp:not(.is-dusk) .dp__slo{color:#fff;text-shadow:0 1px 2px rgba(6,24,60,.5),0 0 12px rgba(6,30,80,.6)}}
+/* ---- the rest of the name, "& Affordable Rentals" (Jan 2 2027): smaller, beside the second row, sized to it by the script ---- */
+.dp__and{--h:50px;position:absolute;z-index:4;left:190px;bottom:8px;margin:0;color:var(--ink);text-shadow:0 0 10px rgba(255,255,255,.5),0 0 2px rgba(255,255,255,.3);transition:color .12s,text-shadow .12s;white-space:nowrap;font:400 calc(var(--h)*.62)/.81 'Bebas Neue',sans-serif;letter-spacing:.02em;text-transform:uppercase;pointer-events:none}
+.dp__and span{display:block}
+@media (max-width:699.9px){.dp:not(.is-dusk) .dp__tag,.dp:not(.is-dusk) .dp__slo,.dp:not(.is-dusk) .dp__and{color:#fff;text-shadow:0 1px 2px rgba(6,24,60,.5),0 0 12px rgba(6,30,80,.6)}}
 .dp__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* ---- the ice: about as thick as a crappie is long ---- */
 .dp__slab{height:var(--slab)}
@@ -124,11 +127,12 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
 /* ---- PHONE LAYOUT v2 (Dec 27 2026): less sky, the name on one line above the slogan,
    the fish finder beside the price and Claim a date right under them ---- */
 @media (max-width:699.9px){
-  .dp{--sf2:min(26px,7.5vw);--nh:15vw;--uw:min(37vw,160px);--top:calc(78px + 48.2vw + 2.12*var(--sf2))}
+  .dp{--sf2:min(26px,7.5vw);--nh:15vw;--uw:min(37vw,160px);--top:calc(78px + 48.2vw + var(--ah) + 2.12*var(--sf2));--ah:7.4vw}
   .dp__tag{top:12px}
   .dp__name{top:50px;bottom:auto;height:var(--nh);white-space:nowrap}
   .dp__name span{display:inline}.dp__name span+span{margin-left:.2em}
-  .dp__slo{top:calc(58px + var(--nh));font-size:var(--sf2)}
+  .dp__and{left:16px;top:calc(53px + var(--nh));bottom:auto;font-size:min(30px,6.9vw);line-height:1}.dp__and span{display:inline}
+  .dp__slo{top:calc(58px + var(--nh) + var(--ah));font-size:var(--sf2)}
   .dp__water{padding-top:10px}
   .dp__deal{display:contents}
   .dp__num{font-size:64px;width:calc(100% - var(--uw) - 12px);min-width:0}
@@ -154,7 +158,8 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
   <canvas class="dp__gl" id="dpG" aria-hidden="true"></canvas>
   <div class="dp__top">
     <p class="dp__tag"><span class="dp__plate"><b>Limited time</b></span><b class="dp__days" id="dpD"></b><span id="dpL">Last trips January 3.</span></p>
-    <h1 class="dp__name" id="dp-title" aria-label="Family Trip"><span aria-hidden="true">Family</span><span aria-hidden="true">Trip</span></h1>
+    <h1 class="dp__name" id="dp-title" aria-label="Family Trips and Affordable Rentals"><span aria-hidden="true">Family</span><span aria-hidden="true">Trips</span></h1>
+    <p class="dp__and" id="dpA" aria-hidden="true"><span>&amp; Affordable</span> <span>Rentals</span></p>
     <p class="dp__slo"><span>Long enough for the sunset bite.</span><span>Short enough that nobody cries.</span></p>
     <canvas class="dp__snow" id="dpS" aria-hidden="true"></canvas>
   </div>
@@ -487,15 +492,19 @@ void main(){
   /* ---- the name: two rows of letters standing on the snow, sized to the space left of the houses ---- */
   function letters(){
     if (!L.name) return; var N = L.name, pad = 22, c = document.createElement('canvas'), x = c.getContext('2d'), F = "'Bebas Neue',sans-serif", cap = .70, q = Math.max(D, 1.5);
-    x.font = '400 100px ' + F; var adv = function(w){ return w.split('').map(function(ch, i){ return x.measureText(w.slice(0, i + 1)).width - x.measureText(w.slice(0, i)).width; }); }, a = adv('FAMILY'), b = adv('TRIP'), sa = a.reduce(function(s, v){ return s + v; }, 0);
-    var one = W < 700, sb = b.reduce(function(s, v){ return s + v; }, 0), sp = one ? 20 : 0;                      // phones: FAMILY TRIP on one row
-    var gap = one ? 0 : N.h * .055, f = one ? Math.min(N.h / cap, N.w / (sa + sp + sb + 22) * 100) : Math.min((N.h - gap) / 2 / cap, N.w / (sa + 11) * 100), tr = f * .022, h = f * cap, w = one ? (sa + sp + sb) * f / 100 + 9 * tr : sa * f / 100 + 5 * tr, foot = N.y + N.h; gap = Math.min(gap, h * .12);
+    x.font = '400 100px ' + F; var adv = function(w){ return w.split('').map(function(ch, i){ return x.measureText(w.slice(0, i + 1)).width - x.measureText(w.slice(0, i)).width; }); }, a = adv('FAMILY'), b = adv('TRIPS'), sa = a.reduce(function(s, v){ return s + v; }, 0);
+    var one = W < 700, sb = b.reduce(function(s, v){ return s + v; }, 0), sp = one ? 20 : 0;                      // phones: FAMILY TRIPS on one row
+    var gap = one ? 0 : N.h * .055, f = one ? Math.min(N.h / cap, N.w / (sa + sp + sb + 24) * 100) : Math.min((N.h - gap) / 2 / cap, N.w / (sa + 11) * 100), tr = f * .022, h = f * cap, w = one ? (sa + sp + sb) * f / 100 + 10 * tr : sa * f / 100 + 5 * tr, foot = N.y + N.h; gap = Math.min(gap, h * .12);
     L.rect = one ? [N.x - pad, foot - h - pad, w + 2 * pad, h + 2 * pad] : [N.x - pad, foot - 2 * h - gap - pad, w + 2 * pad, 2 * h + gap + 2 * pad]; L.foot = foot;
     var T = $('dp-title').style; T.fontSize = f + 'px'; T.lineHeight = (h + gap) + 'px'; T.display = 'block'; T.paddingTop = (one ? N.h - h : N.h - 2 * h - gap) + 'px'; T.letterSpacing = one ? tr + 'px' : '';
+    var A = $('dpA'), X = A.style, tw = sb * f / 100 + 4 * tr;                                              // "& Affordable Rentals": right of TRIPS, as tall as that row, and never past the space kept for the name
+    if (one) { X.removeProperty('--h'); X.left = ''; X.bottom = ''; }
+    else { X.setProperty('--h', h.toFixed(1) + 'px'); X.left = (N.x + tw + h * .3) + 'px'; X.bottom = (L.top - foot - h * .035) + 'px';
+      var room = N.x + N.w - parseFloat(X.left), aw = A.offsetWidth; if (aw > room) X.setProperty('--h', (h * Math.max(.45, room / aw)).toFixed(1) + 'px'); }
     if (!S.ok) return;
     c.width = Math.round(L.rect[2] * q); c.height = Math.round(L.rect[3] * q); x = c.getContext('2d'); x.scale(q, q); x.fillStyle = '#000'; x.fillRect(0, 0, L.rect[2], L.rect[3]); x.fillStyle = '#fff'; x.font = '400 ' + f + 'px ' + F; x.textBaseline = 'alphabetic';
     function word(t, ad, left, y){ t.split('').forEach(function(ch, i){ x.fillText(ch, left, y); left += ad[i] * f / 100 + tr; }); }
-    if (one) { word('FAMILY', a, pad, pad + h); word('TRIP', b, pad + (sa + sp) * f / 100 + 6 * tr, pad + h); } else { word('FAMILY', a, pad, pad + h); word('TRIP', b, pad, pad + 2 * h + gap); } S.put(S.T.tLet, c);
+    if (one) { word('FAMILY', a, pad, pad + h); word('TRIPS', b, pad + (sa + sp) * f / 100 + 6 * tr, pad + h); } else { word('FAMILY', a, pad, pad + h); word('TRIPS', b, pad, pad + 2 * h + gap); } S.put(S.T.tLet, c);
   }
 
   /* ---- fish: photographs of a pike, a walleye, a perch and a crappie. No two swim alike: each has its own pace,
@@ -736,7 +745,7 @@ void main(){
   function go(h){ mode = 'hand'; want = h; if (h < 15) { hook.first = .8; } if (calm) { hour = h; place(h > 15 ? 1 : 0); step(0); } }
 
   measure(); if (window.ResizeObserver) new ResizeObserver(function(){ measure(); }).observe(root); addEventListener('resize', measure, { passive: true });
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("100px 'Bebas Neue'", 'FAMILYTRIP'), document.fonts.ready]).then(function(){ measure(); }, function(){});
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("100px 'Bebas Neue'", 'FAMILYTRIPS&ORDABEN'), document.fonts.ready]).then(function(){ measure(); }, function(){});
   if (S.ok) $('dpG').addEventListener('webglcontextlost', function(e){ e.preventDefault(); root.classList.remove('live'); ready = false; });
   window.__dp = { step: step, snow: snow, state: function(){ return { hour: hour, ready: ready && !!need.tFish, flakes: snow.count, hook: hook.s, mode: mode, L: L, H: H, clock: clock, show: show }; }, seek: function(c){ clock = c; mode = 'play'; }, go: go, vid: function(){ return vids[cam]; }, fish: fish, hook: hook, bait: bait };
   if (/[?&]film/.test(location.search)) return;              // stepped by the recorder
