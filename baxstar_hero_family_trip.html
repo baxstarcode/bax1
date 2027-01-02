@@ -69,10 +69,12 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
 .dp__body{margin-top:4px;font-size:17px;line-height:1.45;font-weight:500;color:#e8e6e0}
 .dp__body strong{font-weight:700;color:#fff}
 .dp__body small{font-size:14px;white-space:nowrap}
-.dp__times{display:grid;gap:10px;margin-top:18px}
-.dp__times button{position:relative;display:block;width:100%;text-align:left;padding:11px 14px 12px;background:rgba(8,8,10,.66);border-left:3px solid rgba(193,39,45,.65);transition:background .3s,border-color .3s,box-shadow .3s}
-.dp__times button[aria-pressed=true]{background:rgba(8,8,10,.84);border-left-color:var(--red2);box-shadow:inset 0 0 0 1px rgba(201,168,76,.5)}
-.dp__times b{display:block;font-size:18px;font-weight:700;line-height:1.2}.dp__times span{display:block;margin-top:2px;font-size:16px;line-height:1.24;font-weight:500;color:var(--gold);text-wrap:balance}
+.dp__times{display:grid;gap:8px;margin-top:18px}
+/* WEEKEND SERVICES (Jan 1 2027): the two start-time boxes became booking buttons, one per FareHarbor item, smaller */
+.dp__times a{position:relative;display:block;text-align:left;padding:8px 30px 9px 12px;background:rgba(8,8,10,.72);border-left:3px solid var(--red2);color:#fff;text-decoration:none;transition:background .3s,box-shadow .3s}
+.dp__times a:hover,.dp__times a:focus-visible{background:rgba(8,8,10,.92);box-shadow:inset 0 0 0 1px rgba(201,168,76,.5)}
+.dp__times a::after{content:'';position:absolute;right:13px;top:50%;width:7px;height:7px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:translateY(-50%) rotate(45deg)}
+.dp__times b{display:block;font-size:16.5px;font-weight:700;line-height:1.2}.dp__times span{display:block;margin-top:1px;font-size:14.5px;line-height:1.22;font-weight:500;color:var(--gold)}
 /* the fish finder: a plain black unit on its bracket, live sonar on the screen. The LiveScope words sit right above it. */
 .dp__sonar{display:contents}
 .dp__unit{position:absolute;z-index:3;--uw:min(40vw,168px);width:var(--uw);left:16px;pointer-events:none;opacity:0;transition:opacity .5s;filter:drop-shadow(0 12px 22px rgba(0,6,10,.6))}
@@ -113,9 +115,9 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
   .dp__tank{position:absolute;left:47.5%;right:0;top:0;height:auto;min-height:0;bottom:104px;margin:0;pointer-events:none}
   .dp__sonar{right:clamp(20px,2.4vw,50px);bottom:16px}.dp__unit{--uw:clamp(214px,18.4vw,262px)}
   .dp__live strong{font-size:clamp(34px,2.9vw,42px)}.dp__live span{font-size:17px;margin-top:3px}
-  .dp__times{position:absolute;left:47.5%;right:calc(clamp(214px,18.4vw,262px) + clamp(20px,2.4vw,50px) + 34px);bottom:18px;margin:0;grid-template-columns:1fr 1fr;gap:10px}
-  .dp__times button{padding:9px 12px 10px 14px;height:100%}
-  .dp__times b{font-size:16.5px;white-space:nowrap}.dp__times span{font-size:15px;line-height:1.2}
+  .dp__times{position:absolute;left:clamp(28px,3.6vw,72px);right:calc(clamp(214px,18.4vw,262px) + clamp(20px,2.4vw,50px) + 34px);bottom:12px;margin:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}   /* one slim row along the bottom, under the words, so the water stays clear */
+  .dp__times a{padding:6px 26px 7px 12px}
+  .dp__times b{font-size:clamp(14px,1.1vw,15.5px);white-space:nowrap}.dp__times span{font-size:clamp(13px,1vw,14px);line-height:1.2;white-space:nowrap}
 }
 @media (max-width:1239.9px){.dp__copy{display:contents}}
 @media (prefers-reduced-motion:reduce){.dp *{transition:none!important;animation:none!important}.dp__snow{display:none}}
@@ -160,10 +162,10 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
   <div class="dp__water">
     <div class="dp__copy">
       <div class="dp__deal">
-        <strong class="dp__num" id="dpP">$350</strong>
-        <p class="dp__for"><strong id="dpF">1 to 4 people</strong><span id="dpE">$87.50 each</span></p>
-        <div class="dp__step" role="group" aria-label="Party size"><span>How many of you?</span><button type="button" id="dpMinus" aria-label="One fewer person"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></span></button><output id="dpN" aria-live="polite">4</output><button type="button" id="dpPlus" aria-label="One more person"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></span></button></div>
-        <p class="dp__save" id="dpV">4 people save $200 over our 4 hour trip.</p>
+        <strong class="dp__num" id="dpP">$75</strong>
+        <p class="dp__for"><strong id="dpF">1 or 2 people</strong><span id="dpE">$37.50 each, 6 hours</span></p>
+        <div class="dp__step" role="group" aria-label="Party size"><span>How many of you?</span><button type="button" id="dpMinus" aria-label="One fewer person"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></span></button><output id="dpN" aria-live="polite">2</output><button type="button" id="dpPlus" aria-label="One more person"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></span></button></div>
+        <p class="dp__save" id="dpV">Half day heated house rental from 1 PM. This weekend only.</p>
       </div>
       <div class="dp__cta"><a class="dp__btn" id="dpB" data-track="family-trip-hero-v3" target="_top" aria-label="See all services and rentals"><span>See All Services &amp; Rentals</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
       <p class="dp__body"><strong>Strong black ice on Little Detroit.</strong> Good news for every house and service we offer. Family Trips are private: warm house, ride out and back, guide, gear, live bait and cameras. <small>Each trip is <span id="dpHb">2.5</span> hours.</small></p>
@@ -173,9 +175,11 @@ body{background:#04222e;-webkit-font-smoothing:antialiased}
       <p class="dp__live"><strong>With a LiveScope!</strong><span>Watch a fish make a bad decision.</span></p>
       <div class="dp__unit" id="dpU" aria-hidden="true"><span class="dp__case"><span class="dp__face"><canvas class="dp__scr" id="dpC"></canvas><i class="dp__glass"></i></span><span class="dp__keys"><i></i><i></i><i></i><i></i><i></i></span></span><i class="dp__arm"></i><i class="dp__foot"></i></div>
     </div>
-    <div class="dp__times" role="group" aria-label="Start times">
-      <button type="button" id="dpT0" aria-pressed="true"><b>12:30 to 3:00 PM</b><span>multi-species bite, great for kids</span></button>
-      <button type="button" id="dpT1" aria-pressed="false"><b>4:00 to 6:30 PM</b><span>prime time for crappie &amp; occasional walleye</span></button>
+    <div class="dp__times" role="group" aria-label="Book this weekend">
+      <a href="https://fareharbor.com/embeds/book/baxstarfishing/items/782462/?full-items=yes&amp;flow=576827&amp;back=https://www.baxstarfishing.com/" target="_top" data-track="hero-offer-half-day"><b>$75 Half Day Rental</b><span>Heated house from 1 PM</span></a>
+      <a href="https://fareharbor.com/embeds/book/baxstarfishing/items/346191/?full-items=yes&amp;flow=576827&amp;back=https://www.baxstarfishing.com/" target="_top" data-track="hero-offer-ambush"><b>$185 Ambush Explorer</b><span>Hard house, Sunday only</span></a>
+      <a href="https://fareharbor.com/embeds/book/baxstarfishing/items/782848/?full-items=yes&amp;flow=576827&amp;back=https://www.baxstarfishing.com/" target="_top" data-track="hero-offer-family-trip"><b>$350 Family Trip</b><span>12:30 or 4:00 PM</span></a>
+      <a href="https://fareharbor.com/embeds/book/baxstarfishing/items/353022/?full-items=yes&amp;flow=576827&amp;back=https://www.baxstarfishing.com/" target="_top" data-track="hero-offer-guided"><b>Guided Trips from $450</b><span>4 to 8 hours</span></a>
     </div>
   </div>
 </section>
@@ -392,21 +396,24 @@ void main(){
   var CFG = {
     book: 'https://fareharbor.com/embeds/book/baxstarfishing/?full-items=yes&flow=576827&back=https://www.baxstarfishing.com/',   // everything: ice first, then summer and gift cards (was item 782848, flow 1582356)
     lastDay: '2027-01-03',                                   // last Family Trip date on the calendar
-    price: { 4: 350, 5: 400, 6: 450, 7: 500, 8: 550 },       // whole party. Sale price since Dec 26 2026 (it was 395)
+    price: { 2: 75, 3: 100, 4: 125 },   // whole party. The lowest price on the site since Jan 1 2027 (Brady: "show the lowest number"): the half day heated house from 1 PM, FareHarbor item 782462, this weekend only. The Family Trip was { 4: 350, 5: 400, 6: 450, 7: 500, 8: 550 }
+    offer: 'Half day heated house rental from 1 PM. This weekend only.',   // the gold line under the party size. It says what the price buys
+    // the booking boxes under the fish finder (class dp__times) are in the HTML: one link per FareHarbor item, flow 576827
+    offerHours: '6',                                         // said beside the price per person (Brady: "Let's go 6 hours")
     hours: '2.5',                                            // length of this trip, shown once, in the small print under the button
-    fourHour: { 4: 550, 5: 600, 6: 680, 7: 840, 8: 945 },    // same party on the 4 hour guided trip (353022). Empty {} hides the savings line
+    // the savings line is out (Brady, Jan 1 2027). It compared the Family Trip with the 4 hour guided trip (353022): { 4: 550, 5: 600, 6: 680, 7: 840, 8: 945 }
     files: 'v3/',                                            // folder with the pictures and the two lantern clips
     play: { day: 7, dusk: 5.4, night: 4, dawn: 1.5, cheer: 2.2 }   // seconds in one loop. Night is at least this long, and ends "cheer" seconds after the evening's one fish is up on the tent wall
   };
   var $ = function(id){ return document.getElementById(id); }, root = $('family-trip'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   $('dpB').href = CFG.book;
 
-  var party = 4, money = function(n){ return '$' + (Math.round(n * 100) / 100).toFixed(2); };
-  function price(n){ party = Math.max(4, Math.min(8, n)); var p = CFG.price[party];
-    var P = $('dpP'); if (P.textContent !== '$' + p) { P.textContent = '$' + p; P.classList.remove('tick'); void P.offsetWidth; P.classList.add('tick'); } $('dpN').textContent = party; $('dpF').textContent = party === 4 ? '1 to 4 people' : party + ' people';
-    $('dpE').textContent = money(p / party) + ' each'; var sv = (CFG.fourHour[party] || 0) - p; $('dpV').textContent = sv > 0 ? party + ' people save $' + sv + ' over our 4 hour trip.' : ''; $('dpV').style.display = sv > 0 ? '' : 'none'; $('dpMinus').disabled = party === 4; $('dpPlus').disabled = party === 8; }
+  var party = 2, money = function(n){ return '$' + (Math.round(n * 100) / 100).toFixed(2); };
+  function price(n){ party = Math.max(2, Math.min(4, n)); var p = CFG.price[party];
+    var P = $('dpP'); if (P.textContent !== '$' + p) { P.textContent = '$' + p; P.classList.remove('tick'); void P.offsetWidth; P.classList.add('tick'); } $('dpN').textContent = party; $('dpF').textContent = party === 2 ? '1 or 2 people' : party + ' people';
+    $('dpE').textContent = money(p / party) + ' each, ' + CFG.offerHours + ' hours'; $('dpV').textContent = CFG.offer; $('dpMinus').disabled = party === 2; $('dpPlus').disabled = party === 4; }
   $('dpMinus').onclick = function(){ price(party - 1); }; $('dpPlus').onclick = function(){ price(party + 1); };
-  price(4); $('dpHb').textContent = CFG.hours;
+  price(2); $('dpHb').textContent = CFG.hours;
   var dayKey = null;                                          // days left, on Detroit Lakes time, kept current while the page stays open
   function daysLeft(){
     var now = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); if (now === dayKey) return; dayKey = now;
@@ -695,7 +702,7 @@ void main(){
     if (calm) hour = want === H0 && mode !== 'play' ? H0 : mode === 'play' ? H1 : want;
     var night = ss(15.3, 17.2, hour), isN = hour > 16.35;
     var isD = hour > 16.15; if (isD !== wasD) { wasD = isD; root.classList.toggle('is-dusk', isD); }   // the words on the picture go light as the snow goes dark
-    if (isN !== wasN) { wasN = isN; root.classList.toggle('is-night', isN); $('dpT0').setAttribute('aria-pressed', !isN); $('dpT1').setAttribute('aria-pressed', isN); if (!S.ok && L.slab) stills(isN); }
+    if (isN !== wasN) { wasN = isN; root.classList.toggle('is-night', isN); if (!S.ok && L.slab) stills(isN); }
     var lit = hour > 17.0; if (lit !== vup) { vup = lit; lantern(lit); } tick(dt); lan += ((lit ? 1 : 0) - lan) * Math.min(1, dt * (lit ? 2.2 : 7));
     if (!calm) snow.frame(dt, { dusk: ss(15.6, 17.1, hour) * .8, horizon: clamp(L.hz / L.top, .2, .9) });
     if (!S.ok || !ready || !L.slab) return;
@@ -727,7 +734,6 @@ void main(){
 
   /* ---- the two start-time buttons ---- */
   function go(h){ mode = 'hand'; want = h; if (h < 15) { hook.first = .8; } if (calm) { hour = h; place(h > 15 ? 1 : 0); step(0); } }
-  $('dpT0').onclick = function(){ go(H0 + .3); }; $('dpT1').onclick = function(){ go(H1); };
 
   measure(); if (window.ResizeObserver) new ResizeObserver(function(){ measure(); }).observe(root); addEventListener('resize', measure, { passive: true });
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("100px 'Bebas Neue'", 'FAMILYTRIP'), document.fonts.ready]).then(function(){ measure(); }, function(){});
